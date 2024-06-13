@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Shared.Business.Enum;
+﻿namespace InstaConnect.Shared.Business.Models.Enum;
 
 public enum InstaConnectStatusCode
 {
