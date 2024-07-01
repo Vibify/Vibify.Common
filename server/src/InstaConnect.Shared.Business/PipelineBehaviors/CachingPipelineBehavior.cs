@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace InstaConnect.Shared.Business.Behaviors;
 
-public class CachingPipelineBehavior<TRequest, TResponse>
+internal class CachingPipelineBehavior<TRequest, TResponse>
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IQuery<TResponse>, ICachable
 {
