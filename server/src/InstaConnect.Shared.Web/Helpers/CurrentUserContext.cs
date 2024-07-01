@@ -1,9 +1,10 @@
 ﻿using InstaConnect.Shared.Business.Abstractions;
 using InstaConnect.Shared.Business.Extensions;
 using InstaConnect.Shared.Business.Models.Users;
+using InstaConnect.Shared.Web.Abstractions;
 using Microsoft.AspNetCore.Http;
 
-namespace InstaConnect.Shared.Business.Helpers;
+namespace InstaConnect.Shared.Web.Helpers;
 
 public class CurrentUserContext : ICurrentUserContext
 {
@@ -14,9 +15,9 @@ public class CurrentUserContext : ICurrentUserContext
         _httpContextAccessor = httpContextAccessor;
     }
 
-    public CurrentUserDetails GetCurrentUserDetails()
+    public CurrentUserModel GetCurrentUser()
     {
-        return new CurrentUserDetails
+        return new CurrentUserModel
         {
             Id = _httpContextAccessor.HttpContext.User.GetUserId(),
             UserName = _httpContextAccessor.HttpContext.User.GetUserName()

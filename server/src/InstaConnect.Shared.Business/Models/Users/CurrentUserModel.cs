@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Shared.Business.Models.Users;
 
-public class CurrentUserDetails
+public class CurrentUserModel
 {
     public string Id { get; set; }
 

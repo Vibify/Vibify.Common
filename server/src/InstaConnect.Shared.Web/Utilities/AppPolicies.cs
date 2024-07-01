@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Shared.Web.Utils;
+﻿namespace InstaConnect.Shared.Web.Utilities;
 public class AppPolicies
 {
     public const string AdminPolicy = nameof(AdminPolicy);
