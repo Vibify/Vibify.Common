@@ -83,7 +83,9 @@ services:
       AdminOptions__Email: admin@instaconnect.com
       AdminOptions__Password: REMOVED
       TokenOptions__AccessTokenSecurityKey: REMOVED
-      TokenOptions__AccountTokenSecurityKey: 8T1z2Q5w&3E8^9N@R7y6K0L3*F6D1#P4
+      ImageUploadOptions__CloudName: da8mhyxqa
+      ImageUploadOptions__ApiKey: 221462762173633
+      ImageUploadOptions__ApiSecret: kKwnpThCX-265RJe6OINzrECK1s
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:80
     ports:
