@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Shared.Data.Abstract;
+﻿namespace InstaConnect.Shared.Data.Abstractions;
 
 /// <summary>
 /// Represents an interface for entities that track creation and update timestamps.

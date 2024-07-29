@@ -1,7 +1,7 @@
 ﻿using InstaConnect.Shared.Data.Models.Filters;
 using InstaConnect.Shared.Data.Models.Pagination;
 
-namespace InstaConnect.Shared.Data.Abstract;
+namespace InstaConnect.Shared.Data.Abstractions;
 
 public interface IBaseReadRepository<TEntity> where TEntity : class, IBaseEntity
 {

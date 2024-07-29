@@ -1,6 +1,6 @@
 ﻿using InstaConnect.Shared.Data.Models.Filters;
 
-namespace InstaConnect.Shared.Data.Abstract;
+namespace InstaConnect.Shared.Data.Abstractions;
 public interface IBaseWriteRepository<TEntity> where TEntity : class, IBaseEntity
 {
     void Add(TEntity entity);

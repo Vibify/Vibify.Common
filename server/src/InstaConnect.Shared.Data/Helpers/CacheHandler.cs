@@ -1,7 +1,7 @@
-﻿using InstaConnect.Shared.Business.Abstractions;
+﻿using InstaConnect.Shared.Data.Abstractions;
 using Microsoft.Extensions.Caching.Distributed;
 
-namespace InstaConnect.Shared.Business.Helpers;
+namespace InstaConnect.Shared.Data.Helpers;
 internal class CacheHandler : ICacheHandler
 {
     private readonly IJsonConverter _jsonConverter;

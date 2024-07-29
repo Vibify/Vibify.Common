@@ -1,7 +1,7 @@
-﻿using InstaConnect.Shared.Business.Abstractions;
+﻿using InstaConnect.Shared.Data.Abstractions;
 using Newtonsoft.Json;
 
-namespace InstaConnect.Shared.Business.Helpers;
+namespace InstaConnect.Shared.Data.Helpers;
 
 internal class JsonConverter : IJsonConverter
 {
