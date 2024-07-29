@@ -1,6 +1,6 @@
-﻿namespace InstaConnect.Shared.Business.Abstractions;
+﻿namespace InstaConnect.Shared.Data.Abstractions;
 
-internal interface ICacheHandler
+public interface ICacheHandler
 {
     Task<T?> GetAsync<T>(string key, CancellationToken cancellationToken);
     Task SetAsync(string key, object obj, CancellationToken cancellationToken);

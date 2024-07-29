@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Infrastructure;
 
-namespace InstaConnect.Shared.Data.Abstract;
+namespace InstaConnect.Shared.Data.Abstractions;
 
 public interface IUnitOfWork
 {
