@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\InstaConnect.Shared.Common\InstaConnect.Shared.Common.csproj" />
-    <ProjectReference Include="..\InstaConnect.Shared.Data\InstaConnect.Shared.Data.csproj" />
+    <ProjectReference Include="..\InstaConnect.Shared.Domain\InstaConnect.Shared.Domain.csproj" />
   </ItemGroup>
 
 </Project>
