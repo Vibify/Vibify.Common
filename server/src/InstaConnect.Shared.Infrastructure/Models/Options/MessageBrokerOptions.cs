@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace InstaConnect.Shared.Business.Models.Options;
+namespace InstaConnect.Shared.Infrastructure.Models.Options;
 public class MessageBrokerOptions
 {
     [Required]
