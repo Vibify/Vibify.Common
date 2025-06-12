@@ -9,7 +9,7 @@ using NSubstitute;
 
 namespace InstaConnect.Common.Tests.Utilities;
 
-public abstract class SharedTestUtilities
+public abstract class DataFaker
 {
     private const int DefaultStringLength = 100;
 
@@ -77,14 +77,14 @@ public abstract class SharedTestUtilities
         return result;
     }
 
-    public static string GetHalfStartString(string value)
+    public static string GetPrefixString(string value)
     {
         var result = value[..(value.Length / 2)];
 
         return result;
     }
 
-    public static string GetNonCaseMatchingString(string value)
+    public static string GetDifferentCaseString(string value)
     {
         var result = value.ToUpper(CultureInfo.CurrentCulture);
 
