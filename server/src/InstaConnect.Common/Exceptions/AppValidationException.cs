@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Common.Exceptions.Base;
+﻿namespace InstaConnect.Common.Exceptions;
 public class AppValidationException : BadRequestException
 {
     public AppValidationException(string message) : base(message)
