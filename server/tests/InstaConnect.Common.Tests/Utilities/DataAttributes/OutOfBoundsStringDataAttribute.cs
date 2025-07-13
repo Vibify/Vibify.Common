@@ -22,3 +22,4 @@ public abstract class OutOfBoundsStringDataAttribute : DataAttribute
         yield return new object[] { DataFaker.GetString(Length), Message };
     }
 }
+
