@@ -8,7 +8,7 @@ using InstaConnect.Common.Infrastructure.Abstractions;
 using InstaConnect.Common.Infrastructure.Exceptions;
 using InstaConnect.Common.Models.Enums;
 
-namespace InstaConnect.Common.Infrastructure.SortOrders;
+namespace InstaConnect.Common.Infrastructure.Helpers.SortOrders;
 internal class SortOrderFactory : ISortOrderFactory
 {
     private readonly IEnumerable<ISortOrder> _sortOrders;
