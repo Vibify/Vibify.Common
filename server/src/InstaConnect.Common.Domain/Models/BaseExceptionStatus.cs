@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Common.Domain.Models;
 
-public enum ExceptionStatus
+public enum BaseExceptionStatus
 {
     None,
     BadRequest,
