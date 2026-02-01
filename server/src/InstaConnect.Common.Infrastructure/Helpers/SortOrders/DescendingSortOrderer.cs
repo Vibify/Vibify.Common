@@ -7,12 +7,12 @@ using MongoDB.Driver;
 
 namespace InstaConnect.Common.Infrastructure.Helpers.SortOrders;
 
-public class DescendingSortOrder : ISortOrder
+public class DescendingSortOrderer : ISortOrderer
 {
     public CommonSortOrder SortOrder => CommonSortOrder.Descending;
 
-    public SortDefinition<TDocument> Sort<TDocument>(Expression<Func<TDocument, object>> sortProperty)
+    public SortDefinition<TDocument> Sort<TDocument>(Expression<Func<TDocument, object>> sortTerm)
     {
-        return Builders<TDocument>.Sort.Descending(sortProperty);
+        return Builders<TDocument>.Sort.Descending(sortTerm);
     }
 }

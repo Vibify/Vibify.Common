@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Common.Infrastructure.Models.Options;
 
-public class AccessTokenOptions
+public class SessionTokenOptions
 {
     public const string SectionName = "AccessTokenConfiguration";
 

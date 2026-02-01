@@ -1,7 +1,7 @@
 ﻿using InstaConnect.Common.Domain.Models;
 
 namespace InstaConnect.Common.Infrastructure.Abstractions;
-public interface ISortOrderFactory
+public interface ISortOrdererFactory
 {
-    ISortOrder Create(CommonSortOrder sortOrder);
+    ISortOrderer Create(CommonSortOrder sortOrder);
 }

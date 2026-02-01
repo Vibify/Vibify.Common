@@ -6,9 +6,9 @@ using MongoDB.Driver;
 
 namespace InstaConnect.Common.Infrastructure.Abstractions;
 
-public interface ISortOrder
+public interface ISortOrderer
 {
     public CommonSortOrder SortOrder { get; }
 
-    public SortDefinition<TDocument> Sort<TDocument>(Expression<Func<TDocument, object>> sortProperty);
+    public SortDefinition<TDocument> Sort<TDocument>(Expression<Func<TDocument, object>> sortTerm);
 }

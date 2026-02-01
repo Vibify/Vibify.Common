@@ -6,12 +6,12 @@ using InstaConnect.Common.Infrastructure.Abstractions;
 using MongoDB.Driver;
 
 namespace InstaConnect.Common.Infrastructure.Helpers.SortOrders;
-public class AscendingSortOrder : ISortOrder
+public class AscendingSortOrderer : ISortOrderer
 {
     public CommonSortOrder SortOrder => CommonSortOrder.Ascending;
 
-    public SortDefinition<TDocument> Sort<TDocument>(Expression<Func<TDocument, object>> sortProperty)
+    public SortDefinition<TDocument> Sort<TDocument>(Expression<Func<TDocument, object>> sortTerm)
     {
-        return Builders<TDocument>.Sort.Ascending(sortProperty);
+        return Builders<TDocument>.Sort.Ascending(sortTerm);
     }
 }

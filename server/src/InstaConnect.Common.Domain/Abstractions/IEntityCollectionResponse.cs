@@ -1,12 +1,12 @@
 ﻿namespace InstaConnect.Common.Domain.Abstractions;
 
-public interface IEntityCollection
+public interface IEntityCollectionResponse
 {
     public int Page { get; }
 
     public int PageSize { get; }
 
-    public int TotalCount { get; }
+    public long TotalCount { get; }
 
     public bool HasNextPage { get; }
 
