@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Common.Domain.Utilities;
+﻿namespace InstaConnect.Common.Events.Models;
 
 public enum ApplicationClaims
 {
