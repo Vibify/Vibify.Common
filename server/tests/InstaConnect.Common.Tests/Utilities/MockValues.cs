@@ -12,7 +12,7 @@ public static class MockValues
 
     public const string CloudinaryApiSecret = "test";
 
-    public const string AccessTokenSecurityKey = "kKwnpThCX-265RJe6OINzrECK1s";
+    public const string AccessTokenSecurityKey = "REMOVED";
 
     public const string AccessTokenIssuer = "http://svc:5200";
 
