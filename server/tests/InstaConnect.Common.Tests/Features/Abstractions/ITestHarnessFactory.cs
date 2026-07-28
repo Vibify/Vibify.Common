@@ -1,6 +1,6 @@
 using MassTransit.Testing;
 
-namespace InstaConnect.Common.Tests.Features.Events;
+namespace InstaConnect.Common.Tests.Features.Abstractions;
 
 public interface ITestHarnessFactory
 {

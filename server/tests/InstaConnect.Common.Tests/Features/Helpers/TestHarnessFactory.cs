@@ -1,12 +1,13 @@
 using System.Reflection;
 
+using InstaConnect.Common.Tests.Features.Abstractions;
 using InstaConnect.Common.Tests.Features.Extensions;
 
 using MassTransit.Testing;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace InstaConnect.Common.Tests.Features.Events;
+namespace InstaConnect.Common.Tests.Features.Helpers;
 
 public class TestHarnessFactory : ITestHarnessFactory
 {

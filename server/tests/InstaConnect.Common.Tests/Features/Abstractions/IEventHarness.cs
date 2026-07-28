@@ -1,6 +1,6 @@
 using InstaConnect.Common.Events.Features.Common.Abstractions;
 
-namespace InstaConnect.Common.Tests.Features.Events;
+namespace InstaConnect.Common.Tests.Features.Abstractions;
 
 public interface IEventHarness
 {

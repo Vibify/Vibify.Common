@@ -1,9 +1,10 @@
 using InstaConnect.Common.Events.Features.Common.Abstractions;
+using InstaConnect.Common.Tests.Features.Abstractions;
 
 using MassTransit;
 using MassTransit.Testing;
 
-namespace InstaConnect.Common.Tests.Features.Events;
+namespace InstaConnect.Common.Tests.Features.Helpers;
 
 public class EventHarness : IEventHarness
 {

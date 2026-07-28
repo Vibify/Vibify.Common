@@ -1,6 +1,7 @@
 using InstaConnect.Common.Events.Features.Common.Abstractions;
+using InstaConnect.Common.Tests.Features.Abstractions;
 
-namespace InstaConnect.Common.Tests.Features.Events;
+namespace InstaConnect.Common.Tests.Features.Helpers;
 
 public class TestEventPublisher : IEventPublisher
 {

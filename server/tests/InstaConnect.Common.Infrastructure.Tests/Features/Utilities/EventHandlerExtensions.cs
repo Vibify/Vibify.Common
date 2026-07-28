@@ -1,8 +1,7 @@
 using InstaConnect.Common.Events.Features.Common.Abstractions;
-using InstaConnect.Common.Presentation.Features.Events.Abstractions;
-using InstaConnect.Common.Tests.Features.Utilities;
+using InstaConnect.Common.Infrastructure.Features.Events.Abstractions;
 
-namespace InstaConnect.Common.Tests.Features.Events;
+namespace InstaConnect.Common.Infrastructure.Tests.Features.Utilities;
 
 public static class EventHandlerExtensions
 {
@@ -11,7 +10,7 @@ public static class EventHandlerExtensions
 	{
 		public async Task Consume(TEvent message, CancellationToken cancellationToken)
 		{
-			var consumeContext = MockFactory.CreateConsumerContext(message, cancellationToken);
+			var consumeContext = InfrastructureMockFactory.CreateConsumerContext(message, cancellationToken);
 
 			await eventHandler.Consume(consumeContext);
 		}
