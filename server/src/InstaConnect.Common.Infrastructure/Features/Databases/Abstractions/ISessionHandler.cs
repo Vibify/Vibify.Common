@@ -1,16 +1,10 @@
-using InstaConnect.Common.Domain.Features.Entities.Abstractions;
-
 using MongoDB.Driver;
 
 namespace InstaConnect.Common.Infrastructure.Features.Databases.Abstractions;
 
-public interface IMongoDbContext
+public interface ISessionHandler
 {
 	public IClientSessionHandle? ClientSessionHandle { get; }
-
-	public IMongoCollection<TEntity> ToCollection<TEntity, TKey>(string name)
-		where TEntity : IEntityWithId<TKey>
-		where TKey : IEntityId;
 
 	public Task AbortAsync(CancellationToken cancellationToken);
 

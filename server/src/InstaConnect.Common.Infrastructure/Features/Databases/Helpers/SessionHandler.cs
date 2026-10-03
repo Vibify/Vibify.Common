@@ -1,4 +1,3 @@
-using InstaConnect.Common.Domain.Features.Entities.Abstractions;
 using InstaConnect.Common.Infrastructure.Features.Databases.Abstractions;
 using InstaConnect.Common.Infrastructure.Features.Databases.Extensions;
 
@@ -6,29 +5,18 @@ using MongoDB.Driver;
 
 namespace InstaConnect.Common.Infrastructure.Features.Databases.Helpers;
 
-public abstract class MongoDbContext : IMongoDbContext
+public class SessionHandler : ISessionHandler
 {
 	private readonly IMongoClient _mongoClient;
-	private readonly IMongoDatabase _mongoDatabase;
 
 	private IClientSessionHandle? _clientSessionHandle;
 
-	protected MongoDbContext(
-		IMongoClient mongoClient,
-		IMongoDatabase mongoDatabase)
+	public SessionHandler(IMongoClient mongoClient)
 	{
 		_mongoClient = mongoClient;
-		_mongoDatabase = mongoDatabase;
 	}
 
 	public IClientSessionHandle? ClientSessionHandle => _clientSessionHandle;
-
-	public IMongoCollection<TEntity> ToCollection<TEntity, TKey>(string name)
-		where TEntity : IEntityWithId<TKey>
-		where TKey : IEntityId
-	{
-		return _mongoDatabase.GetCollection<TEntity>(name);
-	}
 
 	public async Task BeginAsync(CancellationToken cancellationToken)
 	{
