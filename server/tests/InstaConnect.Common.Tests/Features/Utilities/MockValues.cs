@@ -14,9 +14,9 @@ public static class MockValues
 
 	public const string CloudinaryApiSecret = "test";
 
-	public const string OpenAiApiKey = "test";
+	public const string AnthropicApiKey = "test";
 
-	public const string OpenAiModel = "test";
+	public const string AnthropicModel = "test";
 
 	public const string AccessTokenSecurityKey = "REMOVED";
 
