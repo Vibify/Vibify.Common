@@ -14,6 +14,10 @@ public static class MockValues
 
 	public const string CloudinaryApiSecret = "test";
 
+	public const string AnthropicApiKey = "test";
+
+	public const string AnthropicModel = "test";
+
 	public const string AccessTokenSecurityKey = "REMOVED";
 
 	public const string AccessTokenIssuer = "InstaConnect.Identity";
