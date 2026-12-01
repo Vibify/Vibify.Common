@@ -1,26 +1,28 @@
 namespace InstaConnect.Common.Infrastructure.Features.Databases.Helpers;
 
-public abstract class MongoDbFluent<TEntity>
-	: IMongoDbFluent<TEntity> where TEntity : ICreatable
+internal class MongoDbFluentHandler<TEntity, TEntityId>
+	: IMongoDbFluentHandler<TEntity, TEntityId>
+	where TEntity : ICreatable, IEntityWithId<TEntityId>
+	where TEntityId : IEntityId
 {
 	private IAggregateFluent<TEntity> _fluent;
 
-	protected MongoDbFluent(IAggregateFluent<TEntity> fluent)
+	public MongoDbFluentHandler(IAggregateFluent<TEntity> fluent)
 	{
 		_fluent = fluent;
 	}
 
-	protected IAggregateFluent<TNewEntity> Project<TNewEntity>(ProjectionDefinition<TEntity, TNewEntity> projectionDefinition)
+	public IAggregateFluent<TNewEntity> Project<TNewEntity>(ProjectionDefinition<TEntity, TNewEntity> projectionDefinition)
 	{
 		return _fluent.Project(projectionDefinition);
 	}
 
-	protected void Match(FilterDefinition<TEntity> filterDefinition)
+	public void Match(FilterDefinition<TEntity> filterDefinition)
 	{
 		_fluent = _fluent.Match(filterDefinition);
 	}
 
-	protected void ApplyIncludes<TInclude, TIncludeType, TDestinationType, TIncludeDescriptor, TIncluder>(
+	public void Include<TInclude, TIncludeType, TDestinationType, TIncludeDescriptor, TIncluder>(
 		IIncluderFactory<TIncludeType, TDestinationType, TIncludeDescriptor, TIncluder, TEntity> includerFactory,
 		TInclude include)
 		where TDestinationType : Enum
@@ -50,6 +52,13 @@ public abstract class MongoDbFluent<TEntity>
 	public async Task<bool> AnyAsync(CancellationToken cancellationToken)
 	{
 		return await _fluent.AnyAsync(cancellationToken);
+	}
+
+	public async Task<ICollection<TEntityId>> GetIdsAsync(CancellationToken cancellationToken)
+	{
+		return await _fluent
+			.Project(p => p.Id)
+			.ToListAsync(cancellationToken);
 	}
 
 	public async Task<long> GetCountAsync(CancellationToken cancellationToken)
