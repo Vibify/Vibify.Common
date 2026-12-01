@@ -1,13 +1,16 @@
 using InstaConnect.Common.Infrastructure.Features.Databases.Extensions;
+using InstaConnect.Common.Infrastructure.Features.Databases.Utilities;
 
 namespace InstaConnect.Common.Infrastructure.Features.Databases.Helpers;
 
-public abstract class MongoDbCollection<TEntity> : IMongoDbCollection<TEntity> where TEntity : IEntity
+internal class MongoDbCollectionHandler<TEntity, TEntityId> : IMongoDbCollectionHandler<TEntity, TEntityId>
+	where TEntity : IEntityWithId<TEntityId>
+	where TEntityId : IEntityId
 {
 	private readonly ISessionHandler _sessionHandler;
 	private readonly IMongoCollection<TEntity> _mongoCollection;
 
-	protected MongoDbCollection(
+	public MongoDbCollectionHandler(
 		ISessionHandler sessionHandler,
 		IMongoCollection<TEntity> mongoCollection)
 	{
@@ -15,21 +18,19 @@ public abstract class MongoDbCollection<TEntity> : IMongoDbCollection<TEntity> w
 		_mongoCollection = mongoCollection;
 	}
 
-	protected IAggregateFluent<TEntity> AggregateWithIgnoreCaseCollation()
+	public IAggregateFluent<TEntity> AggregateWithIgnoreCaseCollation()
 	{
-		const string Locale = "en";
-
 		var options = new AggregateOptions
 		{
-			Collation = new Collation(Locale, strength: CollationStrength.Primary)
+			Collation = MongoDbCollations.IgnoreCase
 		};
 
 		return _mongoCollection.Aggregate(options);
 	}
 
-	protected async Task UpdateAsync(FilterDefinition<TEntity> filter, TEntity entity, CancellationToken cancellationToken)
+	public async Task ReplaceAsync(FilterDefinition<TEntity> filter, TEntity entity, CancellationToken cancellationToken)
 	{
-		var options = new ReplaceOptions { IsUpsert = false };
+		var options = new ReplaceOptions { IsUpsert = false, Collation = MongoDbCollations.IgnoreCase };
 
 		if (_sessionHandler.ClientSessionHandle.HasNoActiveTransaction())
 		{
@@ -41,31 +42,35 @@ public abstract class MongoDbCollection<TEntity> : IMongoDbCollection<TEntity> w
 		await _mongoCollection.ReplaceOneAsync(_sessionHandler.ClientSessionHandle, filter, entity, options, cancellationToken);
 	}
 
-	protected async Task DeleteAsync(FilterDefinition<TEntity> filter, CancellationToken cancellationToken)
+	public async Task RemoveAsync(FilterDefinition<TEntity> filter, CancellationToken cancellationToken)
 	{
+		var options = new DeleteOptions { Collation = MongoDbCollations.IgnoreCase };
+
 		if (_sessionHandler.ClientSessionHandle.HasNoActiveTransaction())
 		{
-			await _mongoCollection.DeleteOneAsync(filter, null, cancellationToken);
+			await _mongoCollection.DeleteOneAsync(filter, options, cancellationToken);
 
 			return;
 		}
 
-		await _mongoCollection.DeleteOneAsync(_sessionHandler.ClientSessionHandle, filter, null, cancellationToken);
+		await _mongoCollection.DeleteOneAsync(_sessionHandler.ClientSessionHandle, filter, options, cancellationToken);
 	}
 
-	protected async Task DeleteRangeAsync(FilterDefinition<TEntity> filter, CancellationToken cancellationToken)
+	public async Task RemoveRangeAsync(FilterDefinition<TEntity> filter, CancellationToken cancellationToken)
 	{
+		var options = new DeleteOptions { Collation = MongoDbCollations.IgnoreCase };
+
 		if (_sessionHandler.ClientSessionHandle.HasNoActiveTransaction())
 		{
-			await _mongoCollection.DeleteManyAsync(filter, null, cancellationToken);
+			await _mongoCollection.DeleteManyAsync(filter, options, cancellationToken);
 
 			return;
 		}
 
-		await _mongoCollection.DeleteManyAsync(_sessionHandler.ClientSessionHandle, filter, null, cancellationToken);
+		await _mongoCollection.DeleteManyAsync(_sessionHandler.ClientSessionHandle, filter, options, cancellationToken);
 	}
 
-	public async Task AddAsync(TEntity entity, CancellationToken cancellationToken)
+	public async Task InsertAsync(TEntity entity, CancellationToken cancellationToken)
 	{
 		if (_sessionHandler.ClientSessionHandle.HasNoActiveTransaction())
 		{
@@ -77,7 +82,7 @@ public abstract class MongoDbCollection<TEntity> : IMongoDbCollection<TEntity> w
 		await _mongoCollection.InsertOneAsync(_sessionHandler.ClientSessionHandle, entity, null, cancellationToken);
 	}
 
-	public async Task AddRangeAsync(IEnumerable<TEntity> entities, CancellationToken cancellationToken)
+	public async Task InsertRangeAsync(IEnumerable<TEntity> entities, CancellationToken cancellationToken)
 	{
 		if (_sessionHandler.ClientSessionHandle.HasNoActiveTransaction())
 		{

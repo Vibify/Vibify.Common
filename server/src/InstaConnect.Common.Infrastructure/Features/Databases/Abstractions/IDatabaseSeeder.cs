@@ -1,4 +1,4 @@
-namespace InstaConnect.Common.Infrastructure.Features.Seeders.Abstractions;
+namespace InstaConnect.Common.Infrastructure.Features.Databases.Abstractions;
 
 public interface IDatabaseSeeder
 {
