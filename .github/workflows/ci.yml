@@ -162,7 +162,7 @@ jobs:
           cat "$SOLUTION_FILTER"
 
       - name: Restore dependencies
-        run: dotnet restore "$SOLUTION_FILTER" -p:NuGetAudit=false
+        run: dotnet restore "$SOLUTION_FILTER"
 
       - name: Build
         run: dotnet build "$SOLUTION_FILTER" --configuration Release --no-restore
