@@ -12,6 +12,7 @@ public class EventClient : IEventClient
 {
 	private readonly ITestHarnessFactory _testHarnessFactory;
 
+	private bool _isStarted;
 	private ITestHarness _testHarness;
 
 	public EventClient(ITestHarnessFactory testHarnessFactory)
@@ -23,8 +24,13 @@ public class EventClient : IEventClient
 	public async Task PublishAsync<TRequest>(TRequest message, CancellationToken cancellationToken)
 		where TRequest : class, IEventRequest
 	{
+		if (!_isStarted)
+		{
+			await StartAsync(cancellationToken);
+		}
+
 		var producerProvider = _testHarness.Scope.ServiceProvider.GetRequiredService<ITopicProducerProvider>();
-		var producer = producerProvider.GetProducer<TRequest>(new Uri($"topic:{EventUtilities.GetName<TRequest>()}"));
+		var producer = producerProvider.GetProducer<TRequest>(new Uri(EventUtilities.GetTopic<TRequest>()));
 
 		await producer.Produce(message, cancellationToken);
 		await _testHarness.InactivityTask;
@@ -72,11 +78,15 @@ public class EventClient : IEventClient
 		_testHarness = _testHarnessFactory.Create();
 
 		await _testHarness.Start();
+
+		_isStarted = true;
 	}
 
 	public async Task StopAsync(CancellationToken cancellationToken)
 	{
 		await _testHarness.Stop(cancellationToken);
+
+		_isStarted = false;
 	}
 }
 
