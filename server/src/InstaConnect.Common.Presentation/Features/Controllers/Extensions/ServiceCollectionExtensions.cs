@@ -47,6 +47,7 @@ public static class ServiceCollectionExtensions
 				options.ValueProviderFactories.Add(new FromClaimValueProviderFactory());
 				options.ValueProviderFactories.Add(new FromCookieValueProviderFactory());
 				options.Conventions.Add(new CamelCaseQueryConvention());
+				options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
 			})
 			.AddJsonOptions(options =>
 			{
@@ -58,7 +59,6 @@ public static class ServiceCollectionExtensions
 			serviceCollection.Configure<ApiBehaviorOptions>(options =>
 			{
 				options.SuppressInferBindingSourcesForParameters = true;
-				options.SuppressModelStateInvalidFilter = true;
 				options.SuppressMapClientErrors = true;
 			});
 
