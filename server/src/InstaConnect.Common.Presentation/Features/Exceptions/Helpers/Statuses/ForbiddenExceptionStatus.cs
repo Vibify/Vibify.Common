@@ -8,8 +8,6 @@ internal class ForbiddenExceptionStatus : IBaseExceptionStatus
 	{
 		return new ApplicationProblemDetails
 		{
-			Title = Status.ToString(),
-			Type = exception.GetType().Name,
 			Status = StatusCodes.Status403Forbidden,
 			Detail = exception.Message,
 		};

@@ -8,8 +8,6 @@ internal class UnauthorizedExceptionStatus : IBaseExceptionStatus
 	{
 		return new ApplicationProblemDetails
 		{
-			Title = Status.ToString(),
-			Type = exception.GetType().Name,
 			Status = StatusCodes.Status401Unauthorized,
 			Detail = exception.Message,
 		};

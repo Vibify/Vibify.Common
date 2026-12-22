@@ -8,8 +8,6 @@ internal class NotFoundExceptionStatus : IBaseExceptionStatus
 	{
 		return new ApplicationProblemDetails
 		{
-			Title = Status.ToString(),
-			Type = exception.GetType().Name,
 			Status = StatusCodes.Status404NotFound,
 			Detail = exception.Message,
 		};

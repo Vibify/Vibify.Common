@@ -15,6 +15,11 @@ public static class ProblemDetailsAssertions
 {
 	extension(ApplicationProblemDetails problemDetails)
 	{
+		internal void ShouldSatisfy(int statusCode)
+		{
+			problemDetails.ShouldSatisfy(d => d.Matches(statusCode));
+		}
+
 		internal void ShouldSatisfy(int statusCode, string errorMessage)
 		{
 			problemDetails.ShouldSatisfy(d => d.Matches(statusCode, errorMessage));
@@ -34,6 +39,16 @@ public static class ProblemDetailsAssertions
 		public void ShouldSatisfyBadRequest(string errorMessage)
 		{
 			problemDetails.ShouldSatisfy(StatusCodes.Status400BadRequest, errorMessage);
+		}
+
+		public void ShouldSatisfyUnauthorized()
+		{
+			problemDetails.ShouldSatisfy(StatusCodes.Status401Unauthorized);
+		}
+
+		public void ShouldSatisfyForbidden()
+		{
+			problemDetails.ShouldSatisfy(StatusCodes.Status403Forbidden);
 		}
 
 		public void ShouldSatisfyForbidden(string errorMessage)

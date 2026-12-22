@@ -8,6 +8,7 @@ using InstaConnect.Common.Presentation.Features.Requests.Abstractions;
 using InstaConnect.Common.Tests.Features.DataAttributes.Enums.Sort;
 using InstaConnect.Common.Tests.Features.Extensions;
 
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Net.Http.Headers;
 
@@ -36,16 +37,39 @@ public static class CommonEquals
 
 	extension(ApplicationProblemDetails d)
 	{
+		public bool Matches(int statusCode)
+		{
+			var expected = TypedResults.Problem(statusCode: statusCode).ProblemDetails;
+
+			return d.Status == statusCode &&
+				   d.Type == expected.Type &&
+				   d.Title == expected.Title &&
+				   d.Detail == null &&
+				   d.Instance == null &&
+				   d.Errors == null;
+		}
+
 		public bool Matches(int statusCode, string detail)
 		{
+			var expected = TypedResults.Problem(statusCode: statusCode).ProblemDetails;
+
 			return d.Status == statusCode &&
-				   detail.EqualsOrdinalIgnoreCase(d.Detail);
+				   d.Type == expected.Type &&
+				   d.Title == expected.Title &&
+				   detail.EqualsOrdinalIgnoreCase(d.Detail) &&
+				   d.Instance == null &&
+				   d.Errors == null;
 		}
 
 		public bool Matches(int statusCode, string detail, string errorMessage)
 		{
+			var expected = TypedResults.Problem(statusCode: statusCode).ProblemDetails;
+
 			return d.Status == statusCode &&
+				   d.Type == expected.Type &&
+				   d.Title == expected.Title &&
 				   detail.EqualsOrdinalIgnoreCase(d.Detail) &&
+				   d.Instance == null &&
 				   d.Errors != null &&
 				   d.Errors.Contains(errorMessage);
 		}

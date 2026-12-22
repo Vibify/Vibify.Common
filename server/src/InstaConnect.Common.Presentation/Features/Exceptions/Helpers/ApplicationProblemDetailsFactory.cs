@@ -21,8 +21,6 @@ public class ApplicationProblemDetailsFactory : IApplicationProblemDetailsFactor
 		var problemDetails = new ApplicationProblemDetails
 		{
 			Status = StatusCodes.Status500InternalServerError,
-			Type = exception.GetType().Name,
-			Title = exception.GetType().Name,
 			Detail = exception.InnerException?.Message ?? exception.Message
 		};
 
@@ -34,8 +32,6 @@ public class ApplicationProblemDetailsFactory : IApplicationProblemDetailsFactor
 		var problemDetails = new ApplicationProblemDetails
 		{
 			Status = StatusCodes.Status400BadRequest,
-			Type = exception.GetType().Name,
-			Title = exception.GetType().Name,
 			Detail = exception.InnerException?.Message ?? exception.Message,
 			Errors = exception.Errors
 		};

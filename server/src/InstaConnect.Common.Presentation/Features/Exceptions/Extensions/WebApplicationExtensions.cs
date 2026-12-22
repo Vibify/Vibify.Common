@@ -7,6 +7,7 @@ public static class WebApplicationExtensions
 		public WebApplication UseExceptions()
 		{
 			webApplication.UseExceptionHandler();
+			webApplication.UseStatusCodePages();
 
 			return webApplication;
 		}

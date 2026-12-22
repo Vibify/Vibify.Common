@@ -8,8 +8,6 @@ internal class BadRequestExceptionStatus : IBaseExceptionStatus
 	{
 		return new ApplicationProblemDetails
 		{
-			Title = Status.ToString(),
-			Type = exception.GetType().Name,
 			Status = StatusCodes.Status400BadRequest,
 			Detail = exception.Message,
 		};
