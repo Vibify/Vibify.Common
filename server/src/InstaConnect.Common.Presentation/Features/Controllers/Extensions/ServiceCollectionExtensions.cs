@@ -56,11 +56,7 @@ public static class ServiceCollectionExtensions
 			})
 			.AddControllersAsServices();
 
-			serviceCollection.Configure<ApiBehaviorOptions>(options =>
-			{
-				options.SuppressInferBindingSourcesForParameters = true;
-				options.SuppressMapClientErrors = true;
-			});
+			serviceCollection.Configure<ApiBehaviorOptions>(options => options.SuppressInferBindingSourcesForParameters = true);
 
 			serviceCollection.AddApiVersioning(options => options.ReportApiVersions = true)
 							 .AddMvc();
