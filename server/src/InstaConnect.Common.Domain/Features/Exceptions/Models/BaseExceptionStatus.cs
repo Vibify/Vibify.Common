@@ -6,5 +6,6 @@ public enum BaseExceptionStatus
 	BadRequest,
 	Unauthorized,
 	Forbidden,
-	NotFound
+	NotFound,
+	Conflict
 }

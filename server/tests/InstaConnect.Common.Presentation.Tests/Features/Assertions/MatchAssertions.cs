@@ -50,6 +50,11 @@ public static class MatchAssertions
 		{
 			statusCode.ShouldBe(HttpStatusCode.Forbidden);
 		}
+
+		public void ShouldBeConflict()
+		{
+			statusCode.ShouldBe(HttpStatusCode.Conflict);
+		}
 	}
 
 	extension<T>(ActionResult<T> actionResult)

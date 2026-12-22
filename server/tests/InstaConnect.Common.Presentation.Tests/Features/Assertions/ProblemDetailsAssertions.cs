@@ -46,6 +46,11 @@ public static class ProblemDetailsAssertions
 			problemDetails.ShouldSatisfy(StatusCodes.Status401Unauthorized);
 		}
 
+		public void ShouldSatisfyUnauthorized(string errorMessage)
+		{
+			problemDetails.ShouldSatisfy(StatusCodes.Status401Unauthorized, errorMessage);
+		}
+
 		public void ShouldSatisfyForbidden()
 		{
 			problemDetails.ShouldSatisfy(StatusCodes.Status403Forbidden);
@@ -59,6 +64,11 @@ public static class ProblemDetailsAssertions
 		public void ShouldSatisfyNotFound(string errorMessage)
 		{
 			problemDetails.ShouldSatisfy(StatusCodes.Status404NotFound, errorMessage);
+		}
+
+		public void ShouldSatisfyConflict(string errorMessage)
+		{
+			problemDetails.ShouldSatisfy(StatusCodes.Status409Conflict, errorMessage);
 		}
 	}
 }
