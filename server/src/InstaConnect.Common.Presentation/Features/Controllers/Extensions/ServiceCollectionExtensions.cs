@@ -91,7 +91,7 @@ public static class ServiceCollectionExtensions
 
 			serviceCollection.Configure<ForwardedHeadersOptions>(options =>
 			{
-				options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedPrefix;
+				options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
 				options.KnownIPNetworks.Clear();
 				options.KnownProxies.Clear();
 			});
