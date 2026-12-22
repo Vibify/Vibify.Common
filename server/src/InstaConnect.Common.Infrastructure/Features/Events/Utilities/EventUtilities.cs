@@ -11,4 +11,12 @@ public static class EventUtilities
 	{
 		return KebabCaseEndpointNameFormatter.Instance.Message<TEventRequest>();
 	}
+
+	public static string GetTopic<TEventRequest>()
+		where TEventRequest : class, IEventRequest
+	{
+		const string Format = "topic:{0}";
+
+		return Format.FormatCurrentCulture(GetName<TEventRequest>());
+	}
 }

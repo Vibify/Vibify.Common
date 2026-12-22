@@ -23,8 +23,10 @@ public class EventClient : IEventClient
 	public async Task PublishAsync<TRequest>(TRequest message, CancellationToken cancellationToken)
 		where TRequest : class, IEventRequest
 	{
+		await _testHarness.Start();
+
 		var producerProvider = _testHarness.Scope.ServiceProvider.GetRequiredService<ITopicProducerProvider>();
-		var producer = producerProvider.GetProducer<TRequest>(new Uri($"topic:{EventUtilities.GetName<TRequest>()}"));
+		var producer = producerProvider.GetProducer<TRequest>(new Uri(EventUtilities.GetTopic<TRequest>()));
 
 		await producer.Produce(message, cancellationToken);
 		await _testHarness.InactivityTask;
