@@ -2,6 +2,7 @@ version: 2
 
 updates:
   - package-ecosystem: github-actions
+    target-branch: development
     directories:
       - /
       - /.github/actions/*
@@ -12,6 +13,7 @@ updates:
         patterns: ['*']
 
   - package-ecosystem: nuget
+    target-branch: development
     directory: /
     schedule:
       interval: weekly
@@ -25,6 +27,7 @@ updates:
         versions: ['>= 13.0.0']
 
   - package-ecosystem: docker
+    target-branch: development
     directories:
       - /src/Services/*/InstaConnect.*.Presentation
     schedule:
