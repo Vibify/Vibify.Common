@@ -2,7 +2,7 @@
 # The credentials are fixed on purpose: every port is bound to localhost and no real data lives here.
 services:
   mongo:
-    image: mongo:8.0.40
+    image: mongo:9.0.9
     restart: unless-stopped
     entrypoint: ["bash", "/config/start.sh"]
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--keyFile", "/etc/mongo-keyfile"]
@@ -23,7 +23,7 @@ services:
       start_period: 20s
 
   mongo-init:
-    image: mongo:8.0.40
+    image: mongo:9.0.9
     restart: "no"
     entrypoint: ["bash", "/config/init-replica-set.sh"]
     environment:
