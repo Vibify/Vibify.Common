@@ -368,8 +368,5 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
-# Docker Compose volumes (docker/docker-compose.yml)
-docker/.containers/
-
 # Environment files with secrets (anywhere in the repo)
 .env

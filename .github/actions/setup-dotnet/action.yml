@@ -1,5 +1,5 @@
 name: Set up .NET
-description: Installs the .NET SDK from global.json, restores the NuGet package cache and restores local .NET tools.
+description: Installs the .NET SDK from server/global.json, restores the NuGet package cache and restores local .NET tools.
 
 inputs:
   save-cache:
@@ -13,14 +13,14 @@ runs:
     - name: Install .NET SDK
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
-        global-json-file: global.json
+        global-json-file: server/global.json
 
     - name: Restore and save NuGet cache
       if: inputs.save-cache == 'true'
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.nuget/packages
-        key: nuget-${{ runner.os }}-${{ hashFiles('global.json', '.config/dotnet-tools.json', 'Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
+        key: nuget-${{ runner.os }}-${{ hashFiles('server/global.json', 'server/.config/dotnet-tools.json', 'server/Directory.Packages.props', 'server/Directory.Build.props', 'server/**/*.csproj') }}
         restore-keys: nuget-${{ runner.os }}-
 
     - name: Restore NuGet cache
@@ -28,9 +28,10 @@ runs:
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.nuget/packages
-        key: nuget-${{ runner.os }}-${{ hashFiles('global.json', '.config/dotnet-tools.json', 'Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
+        key: nuget-${{ runner.os }}-${{ hashFiles('server/global.json', 'server/.config/dotnet-tools.json', 'server/Directory.Packages.props', 'server/Directory.Build.props', 'server/**/*.csproj') }}
         restore-keys: nuget-${{ runner.os }}-
 
     - name: Restore .NET tools
       shell: bash
+      working-directory: server
       run: dotnet tool restore

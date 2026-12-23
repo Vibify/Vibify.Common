@@ -4,7 +4,7 @@
 
 Please **do not** open a public issue for security vulnerabilities.
 
-Report them privately through [GitHub Security Advisories](https://github.com/m-nikolovv/Vibify/security/advisories/new). Include a description of the issue, steps to reproduce it and its potential impact.
+Report them privately through [GitHub Security Advisories](https://github.com/Vibify/Vibify.Common/security/advisories/new). Include a description of the issue, steps to reproduce it and its potential impact.
 
 You can expect an initial response within a week.
 

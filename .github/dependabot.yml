@@ -14,7 +14,7 @@ updates:
 
   - package-ecosystem: nuget
     target-branch: development
-    directory: /
+    directory: /server
     schedule:
       interval: weekly
     groups:
@@ -25,13 +25,3 @@ updates:
         versions: ['>= 9.0.0']
       - dependency-name: 'MediatR'
         versions: ['>= 13.0.0']
-
-  - package-ecosystem: docker
-    target-branch: development
-    directories:
-      - /src/Services/*/Vibify.*.Presentation
-    schedule:
-      interval: weekly
-    groups:
-      docker:
-        patterns: ['*']

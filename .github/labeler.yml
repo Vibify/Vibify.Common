@@ -1,22 +1,14 @@
-'service: identity':
+'area: server':
   - changed-files:
-      - any-glob-to-any-file: ['src/Services/Identity/**', 'tests/Services/Identity/**']
+      - any-glob-to-any-file: ['server/**']
 
-'service: posts':
+'area: client':
   - changed-files:
-      - any-glob-to-any-file: ['src/Services/Posts/**', 'tests/Services/Posts/**']
+      - any-glob-to-any-file: ['client/**']
 
-'service: chats':
+'area: tests':
   - changed-files:
-      - any-glob-to-any-file: ['src/Services/Chats/**', 'tests/Services/Chats/**']
-
-'service: follows':
-  - changed-files:
-      - any-glob-to-any-file: ['src/Services/Follows/**', 'tests/Services/Follows/**']
-
-'service: common':
-  - changed-files:
-      - any-glob-to-any-file: ['src/Common/**', 'tests/Common/**']
+      - any-glob-to-any-file: ['server/tests/**']
 
 'area: ci':
   - changed-files:
@@ -24,12 +16,8 @@
 
 'area: docker':
   - changed-files:
-      - any-glob-to-any-file: ['docker/**', '**/Dockerfile', '.dockerignore']
+      - any-glob-to-any-file: ['**/Dockerfile', '**/.dockerignore', 'compose.yaml']
 
-'area: tests':
-  - changed-files:
-      - any-glob-to-any-file: ['tests/**']
-
-documentation:
+'documentation':
   - changed-files:
       - any-glob-to-any-file: ['**/*.md', 'LICENSE']
