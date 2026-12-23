@@ -1,0 +1,11 @@
+using Vibify.Common.Domain.Features.ValueObjects.Models;
+
+namespace Vibify.Common.Infrastructure.Tests.Features.Builders;
+
+public class NameBuilderFactory
+{
+	public NameBuilder Create(Name name)
+	{
+		return new(name);
+	}
+}

@@ -1,4 +1,4 @@
-# Contributing to InstaConnect
+# Contributing to Vibify
 
 ## Workflow
 
@@ -13,9 +13,9 @@ CI must pass (the **All Checks Passed** check) before a pull request is merged.
 
 ```bash
 dotnet tool restore
-dotnet build InstaConnect.sln --configuration Release
-dotnet format InstaConnect.sln --verify-no-changes
-dotnet test InstaConnect.sln --configuration Release   # requires Docker for Testcontainers
+dotnet build Vibify.sln --configuration Release
+dotnet format Vibify.sln --verify-no-changes
+dotnet test Vibify.sln --configuration Release   # requires Docker for Testcontainers
 ```
 
 The build treats warnings as errors and enforces code style, so a clean build is required.

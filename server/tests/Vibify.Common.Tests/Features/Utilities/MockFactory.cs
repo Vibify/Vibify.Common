@@ -1,0 +1,54 @@
+using Vibify.Common.Application.Features.Requests.Abstractions;
+using Vibify.Common.Domain.Features.Emails.Abstractions;
+using Vibify.Common.Domain.Features.Images.Abstractions;
+using Vibify.Common.Domain.Features.Mappers.Abstractions;
+using Vibify.Common.Domain.Features.Mappers.Helpers;
+using Vibify.Common.Domain.Features.ValueObjects.Models;
+using Vibify.Common.Tests.Features.Extensions;
+
+using Mapster;
+
+using MapsterMapper;
+
+namespace Vibify.Common.Tests.Features.Utilities;
+
+public static class MockFactory
+{
+	public static CancellationToken CreateCancellationToken()
+	{
+		return new CancellationToken();
+	}
+
+	public static IApplicationSender CreateApplicationSender()
+	{
+		return Mocker.Mock<IApplicationSender>();
+	}
+
+	public static IApplicationMapper CreateMapper(params Assembly[] assemblies)
+	{
+		var config = new TypeAdapterConfig();
+		config.Scan(assemblies);
+
+		return new ApplicationMapper(new Mapper(config));
+	}
+
+	public static IImageHandler CreateImageHandler()
+	{
+		var imageHandler = Mocker.Mock<IImageHandler>();
+
+		imageHandler
+			.UploadAsync(Matcher.Any<IFormFile>(), Matcher.Any<CancellationToken>())
+			.ReturnsTaskResponse<Url, IFormFile>(formFile => formFile.GetUrl());
+
+		imageHandler
+			.UploadRangeAsync(Matcher.Any<ICollection<IFormFile>>(), Matcher.Any<CancellationToken>())
+			.ReturnsTaskResponse<ICollection<Url>, ICollection<IFormFile>>(formFiles => formFiles.GetUrls());
+
+		return imageHandler;
+	}
+
+	public static IEmailSender CreateEmailSender()
+	{
+		return Mocker.Mock<IEmailSender>();
+	}
+}

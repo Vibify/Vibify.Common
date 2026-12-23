@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Common.Tests\Vibify.Common.Tests.csproj" />
+  </ItemGroup>
+
+</Project>

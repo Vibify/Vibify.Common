@@ -1,0 +1,44 @@
+using System.Reflection;
+
+using Vibify.Common.Infrastructure.Features.Events.Models;
+
+using MassTransit;
+
+namespace Vibify.Common.Infrastructure.Features.Events.Extensions;
+
+public static class BusRegistrationConfiguratorExtensions
+{
+	extension(IBusRegistrationConfigurator busConfigurator)
+	{
+		public IBusRegistrationConfigurator AddKafka(
+			KafkaOptions options,
+			Action<IRiderRegistrationConfigurator>? mapEventProducers,
+			Action<IRiderRegistrationContext, IKafkaFactoryConfigurator>? mapEventHandlers,
+			params Assembly[] assemblies)
+		{
+			busConfigurator.UsingInMemory();
+
+			busConfigurator.AddRider(riderConfigurator =>
+			{
+				riderConfigurator.AddConsumers(assemblies);
+
+				mapEventProducers?.Invoke(riderConfigurator);
+
+				riderConfigurator.UsingKafka((context, kafkaConfigurator) =>
+				{
+					kafkaConfigurator.Host(options.ConnectionString, hostConfigurator => hostConfigurator.UseSasl(saslConfigurator =>
+					{
+						saslConfigurator.Mechanism = options.SaslMechanism;
+						saslConfigurator.SecurityProtocol = options.SecurityProtocol;
+						saslConfigurator.Username = options.Username;
+						saslConfigurator.Password = options.Password;
+					}));
+
+					mapEventHandlers?.Invoke(context, kafkaConfigurator);
+				});
+			});
+
+			return busConfigurator;
+		}
+	}
+}

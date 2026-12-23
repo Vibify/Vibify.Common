@@ -1,0 +1,60 @@
+using Vibify.Common.Domain.Features.DateTimes.Abstractions;
+using Vibify.Common.Domain.Features.Guids.Abstractions;
+using Vibify.Common.Events.Features.Events.Abstractions;
+using Vibify.Common.Infrastructure.Features.Events.Abstractions;
+using Vibify.Common.Infrastructure.Features.Events.Utilities;
+using Vibify.Common.Infrastructure.Features.Jsons.Abstractions;
+using Vibify.Common.Infrastructure.Features.OutboxEvents.Abstractions;
+using Vibify.Common.Infrastructure.Features.OutboxEvents.Models;
+using Vibify.Common.Infrastructure.Features.OutboxEvents.Models.Entities;
+
+namespace Vibify.Common.Infrastructure.Features.OutboxEvents.Helpers;
+
+internal class OutboxEventFactory : IOutboxEventFactory
+{
+	private readonly IGuidProvider _guidProvider;
+	private readonly IJsonConverter _jsonConverter;
+	private readonly IDateTimeProvider _dateTimeProvider;
+	private readonly OutboxEventOptions _outboxEventOptions;
+	private readonly IEventKeySelectorProvider _eventKeySelectorProvider;
+
+	public OutboxEventFactory(
+		IGuidProvider guidProvider,
+		IJsonConverter jsonConverter,
+		IDateTimeProvider dateTimeProvider,
+		OutboxEventOptions outboxEventOptions,
+		IEventKeySelectorProvider eventKeySelectorProvider)
+	{
+		_guidProvider = guidProvider;
+		_jsonConverter = jsonConverter;
+		_dateTimeProvider = dateTimeProvider;
+		_outboxEventOptions = outboxEventOptions;
+		_eventKeySelectorProvider = eventKeySelectorProvider;
+	}
+
+	public OutboxEvent Create<TEvent>(TEvent message)
+		where TEvent : class, IEventRequest
+	{
+		var id = _guidProvider.NewStringGuid();
+		var topic = EventUtilities.GetName<TEvent>();
+		var key = _eventKeySelectorProvider.GetKeySelector<TEvent>()(message);
+		var payload = _jsonConverter.Serialize(message);
+		var expiresAt = _dateTimeProvider.GetOffsetUtcNow(_outboxEventOptions.LifetimeSeconds);
+		var utcNow = _dateTimeProvider.GetOffsetUtcNow();
+		var outboxEvent = new OutboxEvent(
+			new(id),
+			topic,
+			key,
+			payload,
+			expiresAt,
+			utcNow);
+
+		return outboxEvent;
+	}
+
+	public ICollection<OutboxEvent> CreateRange<TEvent>(ICollection<TEvent> messages)
+		where TEvent : class, IEventRequest
+	{
+		return [.. messages.Select(Create)];
+	}
+}

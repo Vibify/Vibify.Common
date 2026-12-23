@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="MediatR" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Common.Domain\Vibify.Common.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="MediatR" />
+  </ItemGroup>
+
+</Project>

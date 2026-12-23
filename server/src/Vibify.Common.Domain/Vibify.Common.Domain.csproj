@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Mapster" />
+    <PackageReference Include="Mapster.DependencyInjection" />
+    <PackageReference Include="Scrutor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Common.Events\Vibify.Common.Events.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="FluentValidation" />
+    <Using Include="Vibify.Common.Domain.Features.Common.Abstractions" />
+    <Using Include="Vibify.Common.Domain.Features.Common.Extensions" />
+    <Using Include="Vibify.Common.Domain.Features.Exceptions.Models" />
+    <Using Include="Vibify.Common.Domain.Features.ValueObjects.Abstractions" />
+  </ItemGroup>
+
+</Project>

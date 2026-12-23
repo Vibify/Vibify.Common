@@ -1,0 +1,8 @@
+namespace Vibify.Common.Infrastructure.Features.Databases.Abstractions;
+
+public interface ISortTermerFactory<in TSortTerm, TSortTermer, TEntity>
+	where TSortTerm : Enum
+	where TSortTermer : ISortTermer<TSortTerm, TEntity>
+{
+	public TSortTermer Create(TSortTerm sortTerm);
+}

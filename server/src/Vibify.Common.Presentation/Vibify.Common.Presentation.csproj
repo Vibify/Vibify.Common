@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Http" />
+    <PackageReference Include="Asp.Versioning.Mvc" />
+    <PackageReference Include="AspNetCore.HealthChecks.UI.Client" />
+    <PackageReference Include="RazorLight" />
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Common.Application\Vibify.Common.Application.csproj" />
+    <ProjectReference Include="..\Vibify.Common.Infrastructure\Vibify.Common.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Common.Domain.Features.Exceptions.Exceptions" />
+    <Using Include="Vibify.Common.Domain.Features.Exceptions.Models" />
+    <Using Include="Vibify.Common.Presentation.Features.Exceptions.Abstractions" />
+    <Using Include="Vibify.Common.Presentation.Features.Exceptions.Models" />
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Mvc.ModelBinding" />
+  </ItemGroup>
+
+</Project>
