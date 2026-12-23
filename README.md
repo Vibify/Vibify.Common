@@ -1,6 +1,6 @@
-# InstaConnect
+# Vibify
 
-[![CI](https://github.com/m-nikolovv/InstaConnect/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/m-nikolovv/InstaConnect/actions/workflows/ci.yml)
+[![CI](https://github.com/m-nikolovv/Vibify/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/m-nikolovv/Vibify/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![.NET 11](https://img.shields.io/badge/.NET-11-512BD4)
 
@@ -8,7 +8,7 @@ A microservices-based social media platform for connecting and sharing content.
 
 ## Architecture
 
-InstaConnect is made up of four independently deployable services behind an nginx gateway. Services communicate asynchronously through Kafka events.
+Vibify is made up of four independently deployable services behind an nginx gateway. Services communicate asynchronously through Kafka events.
 
 | Service | Responsibility | Gateway route |
 |---|---|---|
@@ -34,8 +34,8 @@ Each service follows Clean Architecture, split into `Domain`, `Application`, `In
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/m-nikolovv/InstaConnect.git
-   cd InstaConnect
+   git clone https://github.com/m-nikolovv/Vibify.git
+   cd Vibify
    ```
 
 2. Create a `docker/.env` file from the template and fill in your values:
@@ -60,9 +60,9 @@ Each service follows Clean Architecture, split into `Domain`, `Application`, `In
 
 ```bash
 dotnet tool restore                # install local tools (dotnet-retest, reportgenerator)
-dotnet build InstaConnect.sln
-dotnet test InstaConnect.sln       # integration tests need Docker running (Testcontainers)
-dotnet format InstaConnect.sln     # apply code style
+dotnet build Vibify.sln
+dotnet test Vibify.sln       # integration tests need Docker running (Testcontainers)
+dotnet format Vibify.sln     # apply code style
 ```
 
 Tests are split into `*.Tests.Unit`, `*.Tests.Integration` and `*.Tests.Functional` projects per layer. Projects ending in just `.Tests` hold shared test utilities.
@@ -82,11 +82,11 @@ src/
   Common/                 Shared building blocks (Domain, Application, Infrastructure, Presentation, Events)
   Services/
     Identity|Posts|Chats|Follows/
-      InstaConnect.<Service>.Domain
-      InstaConnect.<Service>.Application
-      InstaConnect.<Service>.Infrastructure
-      InstaConnect.<Service>.Presentation   (API host + Dockerfile)
-      InstaConnect.<Service>.Events         (integration events published to other services)
+      Vibify.<Service>.Domain
+      Vibify.<Service>.Application
+      Vibify.<Service>.Infrastructure
+      Vibify.<Service>.Presentation   (API host + Dockerfile)
+      Vibify.<Service>.Events         (integration events published to other services)
 tests/
   Common/                 Shared test utilities
   Services/<Service>/     Unit, integration and functional tests per layer

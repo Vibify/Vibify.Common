@@ -47,7 +47,7 @@ jobs:
               - 'Directory.*.targets'
               - 'global.json'
               - '.config/dotnet-tools.json'
-              - 'InstaConnect.sln'
+              - 'Vibify.sln'
               - '.dockerignore'
               - '.github/workflows/ci.yml'
               - '.github/actions/**'
@@ -57,15 +57,15 @@ jobs:
             Posts:
               - 'src/Services/Posts/**'
               - 'tests/Services/Posts/**'
-              - 'src/Services/Identity/InstaConnect.Identity.Events/**'
+              - 'src/Services/Identity/Vibify.Identity.Events/**'
             Chats:
               - 'src/Services/Chats/**'
               - 'tests/Services/Chats/**'
-              - 'src/Services/Identity/InstaConnect.Identity.Events/**'
+              - 'src/Services/Identity/Vibify.Identity.Events/**'
             Follows:
               - 'src/Services/Follows/**'
               - 'tests/Services/Follows/**'
-              - 'src/Services/Identity/InstaConnect.Identity.Events/**'
+              - 'src/Services/Identity/Vibify.Identity.Events/**'
 
       - name: Select services
         id: services
@@ -91,7 +91,7 @@ jobs:
             for SERVICE in $(echo "$SERVICES" | jq -r '.[]'); do
               git ls-files "tests/Services/$SERVICE/*.Tests.Unit.csproj" "tests/Services/$SERVICE/*.Tests.Integration.csproj" "tests/Services/$SERVICE/*.Tests.Functional.csproj" | while read -r PROJECT; do
                 NAME=$(basename "$PROJECT" .csproj)
-                LAYER=$(echo "$NAME" | sed -E "s/^InstaConnect\.$SERVICE\.([A-Za-z]+)\.Tests\..*$/\1/")
+                LAYER=$(echo "$NAME" | sed -E "s/^Vibify\.$SERVICE\.([A-Za-z]+)\.Tests\..*$/\1/")
                 SUITE=${NAME##*.}
                 jq -nc --arg service "$SERVICE" --arg layer "$LAYER" --arg suite "$SUITE" --arg projects "$PROJECT" '{service: $service, layer: $layer, suite: $suite, projects: $projects}'
               done
@@ -117,14 +117,14 @@ jobs:
           save-cache: 'true'
 
       - name: Restore dependencies
-        run: dotnet restore ./InstaConnect.sln
+        run: dotnet restore ./Vibify.sln
 
       - name: Check formatting
-        run: dotnet format ./InstaConnect.sln --verify-no-changes --no-restore
+        run: dotnet format ./Vibify.sln --verify-no-changes --no-restore
 
       - name: Check for vulnerable packages
         run: |
-          OUTPUT=$(dotnet list ./InstaConnect.sln package --vulnerable --include-transitive 2>&1 || true)
+          OUTPUT=$(dotnet list ./Vibify.sln package --vulnerable --include-transitive 2>&1 || true)
           echo "$OUTPUT"
           if echo "$OUTPUT" | grep -q "has the following vulnerable packages"; then
             exit 1
@@ -155,7 +155,7 @@ jobs:
           PROJECTS: ${{ matrix.projects }}
         run: |
           {
-            echo '{ "solution": { "path": "InstaConnect.sln", "projects": ['
+            echo '{ "solution": { "path": "Vibify.sln", "projects": ['
             echo "$PROJECTS" | tr ' ' '\n' | sed 's#.*#    "&"#; $!s#$#,#'
             echo '] } }'
           } > "$SOLUTION_FILTER"
@@ -313,7 +313,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          file: src/Services/${{ matrix.service }}/InstaConnect.${{ matrix.service }}.Presentation/Dockerfile
+          file: src/Services/${{ matrix.service }}/Vibify.${{ matrix.service }}.Presentation/Dockerfile
           push: ${{ env.PUSH == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

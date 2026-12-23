@@ -20,7 +20,7 @@ x-mongo-replica: &mongo-replica
     retries: 10
     start_period: 20s
   networks:
-    - instaconnect
+    - vibify
 
 x-redis-node: &redis-node
   image: redis:latest
@@ -47,7 +47,7 @@ x-redis-node: &redis-node
     retries: 5
     start_period: 10s
   networks:
-    - instaconnect
+    - vibify
 
 x-kafka-broker-environment: &kafka-broker-environment
   CLUSTER_ID: ${KAFKA_CLUSTER_ID}
@@ -92,7 +92,7 @@ x-kafka-broker: &kafka-broker
     retries: 10
     start_period: 30s
   networks:
-    - instaconnect
+    - vibify
 
 x-kafka-connect-worker: &kafka-connect-worker
   image: quay.io/debezium/connect:3.0
@@ -141,7 +141,7 @@ x-kafka-connect-worker: &kafka-connect-worker
     mongo:
       condition: service_healthy
   networks:
-    - instaconnect
+    - vibify
 
 x-service-environment: &service-environment
   ASPNETCORE_ENVIRONMENT: Docker
@@ -182,10 +182,10 @@ x-service: &service
     redis:
       condition: service_healthy
   networks:
-    - instaconnect
+    - vibify
 
 networks:
-  instaconnect:
+  vibify:
 
 services:
   observability:
@@ -206,7 +206,7 @@ services:
       start_period: 1m
       start_interval: 10s
     networks:
-      - instaconnect
+      - vibify
 
   mongo:
     <<: *mongo-replica
@@ -375,15 +375,15 @@ services:
       replicas: ${IDENTITY_REPLICAS:-2}
     build:
       context: ..
-      dockerfile: src/Services/Identity/InstaConnect.Identity.Presentation/Dockerfile
+      dockerfile: src/Services/Identity/Vibify.Identity.Presentation/Dockerfile
     environment:
       <<: [*service-environment, *cloudinary-environment]
       AdminConfiguration__Email: "${ADMIN_EMAIL}"
       AdminConfiguration__Password: "${ADMIN_PASSWORD}"
       SendGridConfiguration__Sender: "${SEND_GRID_SENDER}"
       SendGridConfiguration__ApiKey: "${SEND_GRID_API_KEY}"
-      MongoConfiguration__Name: "instaconnect_identity"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_identity?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
+      MongoConfiguration__Name: "vibify_identity"
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/vibify_identity?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   posts-svc:
     <<: *service
@@ -392,11 +392,11 @@ services:
       replicas: ${POSTS_REPLICAS:-2}
     build:
       context: ..
-      dockerfile: src/Services/Posts/InstaConnect.Posts.Presentation/Dockerfile
+      dockerfile: src/Services/Posts/Vibify.Posts.Presentation/Dockerfile
     environment:
       <<: [*service-environment, *cloudinary-environment, *anthropic-environment]
-      MongoConfiguration__Name: "instaconnect_posts"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_posts?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
+      MongoConfiguration__Name: "vibify_posts"
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/vibify_posts?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   chats-svc:
     <<: *service
@@ -405,11 +405,11 @@ services:
       replicas: ${CHATS_REPLICAS:-2}
     build:
       context: ..
-      dockerfile: src/Services/Chats/InstaConnect.Chats.Presentation/Dockerfile
+      dockerfile: src/Services/Chats/Vibify.Chats.Presentation/Dockerfile
     environment:
       <<: [*service-environment, *cloudinary-environment, *anthropic-environment]
-      MongoConfiguration__Name: "instaconnect_chats"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_chats?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
+      MongoConfiguration__Name: "vibify_chats"
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/vibify_chats?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   follows-svc:
     <<: *service
@@ -418,11 +418,11 @@ services:
       replicas: ${FOLLOWS_REPLICAS:-2}
     build:
       context: ..
-      dockerfile: src/Services/Follows/InstaConnect.Follows.Presentation/Dockerfile
+      dockerfile: src/Services/Follows/Vibify.Follows.Presentation/Dockerfile
     environment:
       <<: *service-environment
-      MongoConfiguration__Name: "instaconnect_follows"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_follows?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
+      MongoConfiguration__Name: "vibify_follows"
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/vibify_follows?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   gateway-svc:
     image: nginx:alpine
@@ -449,4 +449,4 @@ services:
       follows-svc:
         condition: service_healthy
     networks:
-      - instaconnect
+      - vibify

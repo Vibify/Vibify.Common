@@ -1,14 +1,14 @@
-// MongoDB init script for Instaconnect
+// MongoDB init script for Vibify
 // Creates application user and assigns roles across multiple databases
 
 const appUser = process.env.MONGODB_USERNAME;
 const password = process.env.MONGODB_PASSWORD;
 
 const databases = [
-  "instaconnect_identity",
-  "instaconnect_posts",
-  "instaconnect_chats",
-  "instaconnect_follows",
+  "vibify_identity",
+  "vibify_posts",
+  "vibify_chats",
+  "vibify_follows",
 ];
 
 const adminDb = db.getSiblingDB("admin");

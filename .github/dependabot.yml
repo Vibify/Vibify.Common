@@ -29,7 +29,7 @@ updates:
   - package-ecosystem: docker
     target-branch: development
     directories:
-      - /src/Services/*/InstaConnect.*.Presentation
+      - /src/Services/*/Vibify.*.Presentation
     schedule:
       interval: weekly
     groups:
