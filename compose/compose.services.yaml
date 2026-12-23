@@ -28,7 +28,7 @@ x-service: &service
 services:
   identity-svc:
     <<: *service
-    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}identity-svc:${IDENTITY_VERSION:-1.0.0}
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}identity-svc:${IDENTITY_VERSION:-1.0.1}
     environment:
       <<: [*environment]
       MongoConfiguration__Name: vibify_identity
@@ -65,7 +65,7 @@ services:
 
   posts-svc:
     <<: *service
-    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}posts-svc:${POSTS_VERSION:-1.0.0}
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}posts-svc:${POSTS_VERSION:-1.0.1}
     environment:
       <<: [*environment, *anthropic]
       MongoConfiguration__Name: vibify_posts
@@ -96,7 +96,7 @@ services:
 
   chats-svc:
     <<: *service
-    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}chats-svc:${CHATS_VERSION:-1.0.0}
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}chats-svc:${CHATS_VERSION:-1.0.1}
     environment:
       <<: [*environment, *anthropic]
       MongoConfiguration__Name: vibify_chats
@@ -127,7 +127,7 @@ services:
 
   follows-svc:
     <<: *service
-    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}follows-svc:${FOLLOWS_VERSION:-1.0.0}
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}follows-svc:${FOLLOWS_VERSION:-1.0.1}
     environment:
       <<: [*environment]
       MongoConfiguration__Name: vibify_follows
