@@ -44,6 +44,8 @@ x-kafka-connect: &kafka-connect
   environment:
     BOOTSTRAP_SERVERS: kafka:9092,kafka-2:9092,kafka-3:9092
     GROUP_ID: kafka-connect
+    # Kafka Connect defaults to a 2 GB heap, more than the memory limit below.
+    HEAP_OPTS: -Xms256M -Xmx512M
     CONFIG_STORAGE_TOPIC: kafka-connect-configs
     OFFSET_STORAGE_TOPIC: kafka-connect-offsets
     STATUS_STORAGE_TOPIC: kafka-connect-statuses
