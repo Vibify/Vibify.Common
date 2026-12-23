@@ -1,7 +1,7 @@
+using MediatR;
+
 using Vibify.Common.Application.Features.Requests.Abstractions;
 using Vibify.Common.Tests.Features.Utilities;
-
-using MediatR;
 
 namespace Vibify.Common.Application.Tests.Features.Utilities;
 

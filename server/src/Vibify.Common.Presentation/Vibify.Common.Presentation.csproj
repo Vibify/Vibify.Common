@@ -14,13 +14,13 @@
   </ItemGroup>
 
   <ItemGroup Label="Common">
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Mvc.ModelBinding" />
     <Using Include="Vibify.Common.Domain.Features.Exceptions.Exceptions" />
     <Using Include="Vibify.Common.Domain.Features.Exceptions.Models" />
     <Using Include="Vibify.Common.Presentation.Features.Exceptions.Abstractions" />
     <Using Include="Vibify.Common.Presentation.Features.Exceptions.Models" />
-    <Using Include="Microsoft.AspNetCore.Builder" />
-    <Using Include="Microsoft.AspNetCore.Http" />
-    <Using Include="Microsoft.AspNetCore.Mvc.ModelBinding" />
   </ItemGroup>
 
 </Project>

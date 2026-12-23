@@ -1,6 +1,6 @@
-using Vibify.Common.Presentation.Features.Emails.Abstractions;
-
 using RazorLight;
+
+using Vibify.Common.Presentation.Features.Emails.Abstractions;
 
 namespace Vibify.Common.Presentation.Features.Emails.Helpers;
 

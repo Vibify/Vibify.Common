@@ -1,12 +1,12 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
+using Microsoft.IdentityModel.Tokens;
+
 using Vibify.Common.Domain.Features.AccessTokens.Models;
 using Vibify.Common.Domain.Features.DateTimes.Abstractions;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Models;
-
-using Microsoft.IdentityModel.Tokens;
 
 namespace Vibify.Common.Infrastructure.Features.AccessTokens.Helpers;
 

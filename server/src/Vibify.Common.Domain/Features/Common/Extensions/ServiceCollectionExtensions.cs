@@ -1,11 +1,11 @@
 using System.Reflection;
 
-using Vibify.Common.Domain.Features.Common.Helpers;
-
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 
 using Scrutor;
+
+using Vibify.Common.Domain.Features.Common.Helpers;
 
 namespace Vibify.Common.Domain.Features.Common.Extensions;
 

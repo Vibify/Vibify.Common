@@ -1,10 +1,10 @@
-using Vibify.Common.Events.Features.Events.Abstractions;
-using Vibify.Common.Infrastructure.Features.Events.Utilities;
-
 using MassTransit;
 using MassTransit.Testing;
 
 using Microsoft.Extensions.DependencyInjection;
+
+using Vibify.Common.Events.Features.Events.Abstractions;
+using Vibify.Common.Infrastructure.Features.Events.Utilities;
 
 namespace Vibify.Common.Tests.Features.Helpers;
 

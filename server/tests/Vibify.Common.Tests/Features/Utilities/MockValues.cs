@@ -22,7 +22,7 @@ public static class MockValues
 
 	public const string AnthropicModel = "test";
 
-	public const string AccessTokenSecurityKey = "REMOVED";
+	public const string AccessTokenSecurityKey = "test-only-access-token-security-key-never-used-outside-automated-tests";
 
 	public const string AccessTokenIssuer = "Vibify.Identity";
 

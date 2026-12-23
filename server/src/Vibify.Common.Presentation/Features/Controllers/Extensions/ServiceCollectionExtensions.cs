@@ -2,6 +2,11 @@ using System.Security.Claims;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+
 using Vibify.Common.Domain.Features.AccessTokens.Utilities;
 using Vibify.Common.Domain.Features.Common.Extensions;
 using Vibify.Common.Presentation.Features.Authorizations.Extensions;
@@ -12,11 +17,6 @@ using Vibify.Common.Presentation.Features.Controllers.Helpers.FromClaim;
 using Vibify.Common.Presentation.Features.Controllers.Helpers.FromCookie;
 using Vibify.Common.Presentation.Features.Controllers.Models;
 using Vibify.Common.Presentation.Features.Controllers.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.HttpOverrides;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
 
 namespace Vibify.Common.Presentation.Features.Controllers.Extensions;
 

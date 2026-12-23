@@ -1,9 +1,9 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+
 using Vibify.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Helpers;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Models;
-
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Vibify.Common.Infrastructure.Features.AccessTokens.Extensions;
 

@@ -1,9 +1,9 @@
 using System.Reflection;
 
+using RazorLight;
+
 using Vibify.Common.Presentation.Features.Emails.Abstractions;
 using Vibify.Common.Presentation.Features.Emails.Helpers;
-
-using RazorLight;
 
 namespace Vibify.Common.Presentation.Features.Emails.Extensions;
 

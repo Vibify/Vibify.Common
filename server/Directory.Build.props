@@ -40,11 +40,24 @@
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 
-  <PropertyGroup Condition="'$(IsTestCodeProject)' == 'true'">
-    <IsPackable>false</IsPackable>
+  <PropertyGroup Label="Package">
+    <IsPackable>true</IsPackable>
+    <Authors>Vibify</Authors>
+    <Description>$(MSBuildProjectName) package of the Vibify platform.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/Vibify/Vibify.Common</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Vibify/Vibify.Common</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
   <PropertyGroup Condition="'$(IsTestRunnerProject)' == 'true'">
     <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <ThreadPoolMinThreads>64</ThreadPoolMinThreads>
   </PropertyGroup>
@@ -77,6 +90,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Tests" Condition="'$(ProjectLayer)' == 'Tests'">
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
     <Using Include="Vibify.Common.Domain.Features.Common.Extensions" />
     <Using Include="Vibify.Common.Domain.Features.Requests.Models" />
     <Using Include="Vibify.Common.Tests.Features.Assertions" />
@@ -91,7 +105,6 @@
     <Using Include="Vibify.Common.Tests.Features.DataAttributes.Strings.TooLong" />
     <Using Include="Vibify.Common.Tests.Features.DataAttributes.Strings.TooShort" />
     <Using Include="Vibify.Common.Tests.Features.Utilities" />
-    <Using Include="Microsoft.Extensions.DependencyInjection" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

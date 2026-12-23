@@ -1,10 +1,10 @@
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
 
+using Microsoft.AspNetCore.Http;
+
 using Vibify.Common.Domain.Features.Images.Abstractions;
 using Vibify.Common.Domain.Features.Mappers.Abstractions;
-
-using Microsoft.AspNetCore.Http;
 
 using Url = Vibify.Common.Domain.Features.ValueObjects.Models.Url;
 

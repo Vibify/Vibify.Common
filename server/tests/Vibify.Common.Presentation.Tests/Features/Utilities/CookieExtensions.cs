@@ -1,6 +1,6 @@
-using Vibify.Common.Domain.Features.Common.Extensions;
-
 using Microsoft.Net.Http.Headers;
+
+using Vibify.Common.Domain.Features.Common.Extensions;
 
 namespace Vibify.Common.Presentation.Tests.Features.Utilities;
 

@@ -1,3 +1,5 @@
+using MongoDB.Bson.Serialization;
+
 using Vibify.Common.Infrastructure.Features.Databases.Extensions;
 using Vibify.Common.Infrastructure.Features.OutboxEvents.Abstractions;
 using Vibify.Common.Infrastructure.Features.OutboxEvents.Helpers;
@@ -6,8 +8,6 @@ using Vibify.Common.Infrastructure.Features.OutboxEvents.Helpers.Repositories;
 using Vibify.Common.Infrastructure.Features.OutboxEvents.Models;
 using Vibify.Common.Infrastructure.Features.OutboxEvents.Models.Entities;
 using Vibify.Common.Infrastructure.Features.OutboxEvents.Models.ValueObjects;
-
-using MongoDB.Bson.Serialization;
 
 namespace Vibify.Common.Infrastructure.Features.OutboxEvents.Extensions;
 

@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Hosting;
+
 using Vibify.Common.Infrastructure.Features.AccessTokens.Models;
 using Vibify.Common.Infrastructure.Features.Caches.Models;
 using Vibify.Common.Infrastructure.Features.Databases.Models;
@@ -8,8 +10,6 @@ using Vibify.Common.Infrastructure.Features.Summarizers.Models;
 using Vibify.Common.Infrastructure.Features.Telemetries.Models;
 using Vibify.Common.Presentation.Features.Common.Models;
 using Vibify.Common.Presentation.Features.Controllers.Models;
-
-using Microsoft.AspNetCore.Hosting;
 
 namespace Vibify.Common.Tests.Features.Extensions;
 

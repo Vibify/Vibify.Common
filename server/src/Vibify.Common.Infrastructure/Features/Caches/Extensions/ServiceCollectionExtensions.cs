@@ -1,10 +1,10 @@
-using Vibify.Common.Infrastructure.Features.Caches.Abstractions;
-using Vibify.Common.Infrastructure.Features.Caches.Helpers;
-using Vibify.Common.Infrastructure.Features.Caches.Models;
-
 using Microsoft.Extensions.Caching.StackExchangeRedis;
 
 using StackExchange.Redis;
+
+using Vibify.Common.Infrastructure.Features.Caches.Abstractions;
+using Vibify.Common.Infrastructure.Features.Caches.Helpers;
+using Vibify.Common.Infrastructure.Features.Caches.Models;
 
 using ZiggyCreatures.Caching.Fusion;
 using ZiggyCreatures.Caching.Fusion.Backplane.StackExchangeRedis;

@@ -1,8 +1,8 @@
 using System.Reflection;
 
-using Vibify.Common.Infrastructure.Features.Events.Models;
-
 using MassTransit;
+
+using Vibify.Common.Infrastructure.Features.Events.Models;
 
 namespace Vibify.Common.Infrastructure.Features.Events.Extensions;
 

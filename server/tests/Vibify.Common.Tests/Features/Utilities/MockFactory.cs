@@ -1,3 +1,7 @@
+using Mapster;
+
+using MapsterMapper;
+
 using Vibify.Common.Application.Features.Requests.Abstractions;
 using Vibify.Common.Domain.Features.Emails.Abstractions;
 using Vibify.Common.Domain.Features.Images.Abstractions;
@@ -5,10 +9,6 @@ using Vibify.Common.Domain.Features.Mappers.Abstractions;
 using Vibify.Common.Domain.Features.Mappers.Helpers;
 using Vibify.Common.Domain.Features.ValueObjects.Models;
 using Vibify.Common.Tests.Features.Extensions;
-
-using Mapster;
-
-using MapsterMapper;
 
 namespace Vibify.Common.Tests.Features.Utilities;
 

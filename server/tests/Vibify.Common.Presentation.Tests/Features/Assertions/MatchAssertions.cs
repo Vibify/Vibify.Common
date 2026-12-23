@@ -3,12 +3,12 @@ using System.Net;
 
 using FluentAssertions;
 
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
 using Vibify.Common.Presentation.Tests.Features.Extensions;
 using Vibify.Common.Presentation.Tests.Features.Utilities;
 using Vibify.Common.Tests.Features.Assertions;
-
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Vibify.Common.Presentation.Tests.Features.Assertions;
 

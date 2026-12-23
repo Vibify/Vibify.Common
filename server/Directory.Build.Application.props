@@ -9,6 +9,7 @@
 
   <ItemGroup Label="Application.Tests" Condition="'$(ProjectLayer)' == 'Application.Tests'">
     <Using Include="FluentValidation.TestHelper" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
     <Using Include="Vibify.Common.Application.Features.Requests.Abstractions" />
     <Using Include="Vibify.Common.Application.Tests.Features.Assertions" />
     <Using Include="Vibify.Common.Application.Tests.Features.Utilities" />
@@ -22,7 +23,6 @@
     <Using Include="Vibify.Common.Tests.Features.DataAttributes.Ints.Base" />
     <Using Include="Vibify.Common.Tests.Features.DataAttributes.Strings.Base" />
     <Using Include="Vibify.Common.Tests.Features.Utilities" />
-    <Using Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
 
   <ItemGroup Label="Application.Tests.Integration" Condition="'$(ProjectLayer)' == 'Application.Tests.Integration'">

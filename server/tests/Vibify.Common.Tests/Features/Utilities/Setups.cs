@@ -1,8 +1,8 @@
+using Microsoft.Extensions.DependencyInjection;
+
 using Vibify.Common.Application.Features.Requests.Abstractions;
 using Vibify.Common.Domain.Features.Images.Abstractions;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Abstractions;
-
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Vibify.Common.Tests.Features.Utilities;
 

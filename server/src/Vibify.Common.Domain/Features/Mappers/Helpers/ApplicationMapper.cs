@@ -1,6 +1,6 @@
-using Vibify.Common.Domain.Features.Mappers.Abstractions;
-
 using MapsterMapper;
+
+using Vibify.Common.Domain.Features.Mappers.Abstractions;
 
 namespace Vibify.Common.Domain.Features.Mappers.Helpers;
 

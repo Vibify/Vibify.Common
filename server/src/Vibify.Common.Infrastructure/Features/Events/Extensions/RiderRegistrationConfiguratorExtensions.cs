@@ -1,7 +1,7 @@
+using MassTransit;
+
 using Vibify.Common.Events.Features.Events.Abstractions;
 using Vibify.Common.Infrastructure.Features.Events.Utilities;
-
-using MassTransit;
 
 namespace Vibify.Common.Infrastructure.Features.Events.Extensions;
 

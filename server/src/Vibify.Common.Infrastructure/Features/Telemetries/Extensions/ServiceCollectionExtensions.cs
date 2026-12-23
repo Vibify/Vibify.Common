@@ -1,10 +1,10 @@
-using Vibify.Common.Infrastructure.Features.Telemetries.Models;
-
 using Microsoft.AspNetCore.Hosting;
 
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+
+using Vibify.Common.Infrastructure.Features.Telemetries.Models;
 
 namespace Vibify.Common.Infrastructure.Features.Telemetries.Extensions;
 

@@ -1,11 +1,11 @@
 using System.Reflection;
 
+using MassTransit;
+
 using Vibify.Common.Events.Features.Events.Abstractions;
 using Vibify.Common.Infrastructure.Features.Events.Abstractions;
 using Vibify.Common.Infrastructure.Features.Events.Helpers;
 using Vibify.Common.Infrastructure.Features.Events.Models;
-
-using MassTransit;
 
 namespace Vibify.Common.Infrastructure.Features.Events.Extensions;
 

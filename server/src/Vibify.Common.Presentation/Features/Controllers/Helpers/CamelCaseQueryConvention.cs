@@ -1,6 +1,6 @@
-using Vibify.Common.Domain.Features.Common.Extensions;
-
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
+
+using Vibify.Common.Domain.Features.Common.Extensions;
 
 namespace Vibify.Common.Presentation.Features.Controllers.Helpers;
 

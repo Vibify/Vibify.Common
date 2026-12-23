@@ -3,13 +3,13 @@ using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Net.Http.Headers;
+
 using Vibify.Common.Domain.Features.AccessTokens.Models;
 using Vibify.Common.Domain.Features.Common.Extensions;
 using Vibify.Common.Presentation.Features.Exceptions.Models;
 using Vibify.Common.Presentation.Tests.Features.Abstractions;
-
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.Net.Http.Headers;
 
 namespace Vibify.Common.Presentation.Tests.Features.Helpers;
 

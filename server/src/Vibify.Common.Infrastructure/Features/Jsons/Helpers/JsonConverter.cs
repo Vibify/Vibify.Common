@@ -1,6 +1,6 @@
-using Vibify.Common.Infrastructure.Features.Jsons.Abstractions;
-
 using Newtonsoft.Json;
+
+using Vibify.Common.Infrastructure.Features.Jsons.Abstractions;
 
 namespace Vibify.Common.Infrastructure.Features.Jsons.Helpers;
 

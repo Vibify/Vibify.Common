@@ -1,6 +1,6 @@
-using Vibify.Common.Domain.Features.ValueObjects.Models;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Common.Domain.Features.ValueObjects.Models;
 
 namespace Vibify.Common.Domain.Features.Images.Abstractions;
 

@@ -1,9 +1,9 @@
+using SendGrid;
+using SendGrid.Helpers.Mail;
+
 using Vibify.Common.Domain.Features.Emails.Abstractions;
 using Vibify.Common.Domain.Features.Emails.Models;
 using Vibify.Common.Infrastructure.Features.Emails.Models;
-
-using SendGrid;
-using SendGrid.Helpers.Mail;
 
 namespace Vibify.Common.Infrastructure.Features.Emails.Helpers;
 

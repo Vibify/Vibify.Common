@@ -1,10 +1,10 @@
 using System.Security.Claims;
 
-using Vibify.Common.Domain.Features.AccessTokens.Utilities;
-
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.SignalR.Client;
+
+using Vibify.Common.Domain.Features.AccessTokens.Utilities;
 
 namespace Vibify.Common.Tests.Features.Extensions;
 

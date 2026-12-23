@@ -1,9 +1,9 @@
 using System.Net;
 
+using Microsoft.Net.Http.Headers;
+
 using Vibify.Common.Domain.Features.AccessTokens.Models;
 using Vibify.Common.Presentation.Features.Exceptions.Models;
-
-using Microsoft.Net.Http.Headers;
 
 namespace Vibify.Common.Presentation.Tests.Features.Abstractions;
 

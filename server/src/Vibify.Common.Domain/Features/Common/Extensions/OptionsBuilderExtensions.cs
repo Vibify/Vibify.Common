@@ -1,6 +1,6 @@
-using Vibify.Common.Domain.Features.Common.Helpers;
-
 using Microsoft.Extensions.Options;
+
+using Vibify.Common.Domain.Features.Common.Helpers;
 
 namespace Vibify.Common.Domain.Features.Common.Extensions;
 

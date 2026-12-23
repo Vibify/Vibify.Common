@@ -1,6 +1,6 @@
-using Vibify.Common.Domain.Features.AccessTokens.Utilities;
-
 using Microsoft.AspNetCore.Authorization;
+
+using Vibify.Common.Domain.Features.AccessTokens.Utilities;
 
 namespace Vibify.Common.Presentation.Features.Authorizations.Extensions;
 

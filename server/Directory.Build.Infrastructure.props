@@ -1,14 +1,14 @@
 <Project>
   <ItemGroup Label="Infrastructure" Condition="'$(ProjectLayer)' == 'Infrastructure'">
+    <Using Include="MongoDB.Bson.Serialization" />
+    <Using Include="MongoDB.Driver" />
+    <Using Include="System.Linq.Expressions" />
     <Using Include="Vibify.Common.Domain.Features.Common.Extensions" />
     <Using Include="Vibify.Common.Domain.Features.Databases.Abstractions" />
     <Using Include="Vibify.Common.Domain.Features.ValueObjects.Models" />
     <Using Include="Vibify.Common.Infrastructure.Features.Databases.Abstractions" />
     <Using Include="Vibify.Common.Infrastructure.Features.Databases.Extensions" />
     <Using Include="Vibify.Common.Infrastructure.Features.Databases.Helpers" />
-    <Using Include="MongoDB.Bson.Serialization" />
-    <Using Include="MongoDB.Driver" />
-    <Using Include="System.Linq.Expressions" />
   </ItemGroup>
 
   <ItemGroup Label="Infrastructure.Tests" Condition="'$(ProjectLayer)' == 'Infrastructure.Tests'">

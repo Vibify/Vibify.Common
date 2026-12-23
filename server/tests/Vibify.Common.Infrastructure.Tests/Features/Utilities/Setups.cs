@@ -1,6 +1,6 @@
-using Vibify.Common.Events.Features.Events.Abstractions;
-
 using Microsoft.Extensions.DependencyInjection;
+
+using Vibify.Common.Events.Features.Events.Abstractions;
 
 namespace Vibify.Common.Infrastructure.Tests.Features.Utilities;
 

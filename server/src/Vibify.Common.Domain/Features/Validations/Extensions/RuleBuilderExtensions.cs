@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
 
-using Vibify.Common.Domain.Features.Validations.Utilities;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Common.Domain.Features.Validations.Utilities;
 
 namespace Vibify.Common.Domain.Features.Validations.Extensions;
 

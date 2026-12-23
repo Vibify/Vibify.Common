@@ -1,6 +1,8 @@
 <Project>
   <ItemGroup Label="Presentation" Condition="'$(ProjectLayer)' == 'Presentation'">
     <Using Include="Asp.Versioning" />
+    <Using Include="Microsoft.AspNetCore.Mvc" />
+    <Using Include="Microsoft.AspNetCore.RateLimiting" />
     <Using Include="Vibify.Common.Application.Features.Requests.Abstractions" />
     <Using Include="Vibify.Common.Domain.Features.Common.Extensions" />
     <Using Include="Vibify.Common.Domain.Features.Mappers.Abstractions" />
@@ -9,11 +11,13 @@
     <Using Include="Vibify.Common.Presentation.Features.Controllers.Helpers.FromClaim" />
     <Using Include="Vibify.Common.Presentation.Features.Controllers.Utilities" />
     <Using Include="Vibify.Common.Presentation.Features.Requests.Abstractions" />
-    <Using Include="Microsoft.AspNetCore.Mvc" />
-    <Using Include="Microsoft.AspNetCore.RateLimiting" />
   </ItemGroup>
 
   <ItemGroup Label="Presentation.Tests" Condition="'$(ProjectLayer)' == 'Presentation.Tests'">
+    <Using Include="Microsoft.AspNetCore.Mvc" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="System.Net" />
+    <Using Include="System.Net.Http.Json" />
     <Using Include="Vibify.Common.Application.Features.Requests.Abstractions" />
     <Using Include="Vibify.Common.Application.Tests.Features.Assertions" />
     <Using Include="Vibify.Common.Domain.Features.Common.Extensions" />
@@ -31,10 +35,6 @@
     <Using Include="Vibify.Common.Tests.Features.DataAttributes.Ints.Base" />
     <Using Include="Vibify.Common.Tests.Features.DataAttributes.Strings.Base" />
     <Using Include="Vibify.Common.Tests.Features.Utilities" />
-    <Using Include="Microsoft.AspNetCore.Mvc" />
-    <Using Include="Microsoft.Extensions.DependencyInjection" />
-    <Using Include="System.Net" />
-    <Using Include="System.Net.Http.Json" />
   </ItemGroup>
 
   <ItemGroup Label="Presentation.Tests.Functional" Condition="'$(ProjectLayer)' == 'Presentation.Tests.Functional'">

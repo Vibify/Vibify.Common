@@ -1,7 +1,7 @@
+using Microsoft.Extensions.Options;
+
 using Vibify.Common.Domain.Features.Common.Utilities;
 using Vibify.Common.Domain.Features.Validations.Extensions;
-
-using Microsoft.Extensions.Options;
 
 namespace Vibify.Common.Domain.Features.Common.Helpers;
 

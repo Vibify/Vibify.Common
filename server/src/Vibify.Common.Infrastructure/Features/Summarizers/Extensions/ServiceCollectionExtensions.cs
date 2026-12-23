@@ -1,8 +1,8 @@
 using Anthropic;
 
-using Vibify.Common.Infrastructure.Features.Summarizers.Models;
-
 using Microsoft.Extensions.AI;
+
+using Vibify.Common.Infrastructure.Features.Summarizers.Models;
 
 namespace Vibify.Common.Infrastructure.Features.Summarizers.Extensions;
 

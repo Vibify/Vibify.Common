@@ -1,3 +1,7 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Net.Http.Headers;
+
 using Vibify.Common.Application.Features.Requests.Abstractions;
 using Vibify.Common.Domain.Features.Common.Extensions;
 using Vibify.Common.Domain.Features.Entities.Abstractions;
@@ -7,10 +11,6 @@ using Vibify.Common.Presentation.Features.Exceptions.Models;
 using Vibify.Common.Presentation.Features.Requests.Abstractions;
 using Vibify.Common.Tests.Features.DataAttributes.Enums.Sort;
 using Vibify.Common.Tests.Features.Extensions;
-
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Net.Http.Headers;
 
 namespace Vibify.Common.Presentation.Tests.Features.Utilities;
 

@@ -1,8 +1,8 @@
+using StackExchange.Redis;
+
 using Vibify.Common.Domain.Features.DateTimes.Abstractions;
 using Vibify.Common.Infrastructure.Features.Caches.Abstractions;
 using Vibify.Common.Infrastructure.Features.Caches.Utilities;
-
-using StackExchange.Redis;
 
 namespace Vibify.Common.Infrastructure.Features.Caches.Helpers;
 

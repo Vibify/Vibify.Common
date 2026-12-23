@@ -31,6 +31,9 @@
 
   <ItemGroup Label="Common">
     <Using Include="FluentValidation" />
+    <Using Include="Microsoft.Extensions.Configuration" />
+    <Using Include="MongoDB.Driver" />
+    <Using Include="System.Linq.Expressions" />
     <Using Include="Vibify.Common.Domain.Features.Common.Abstractions" />
     <Using Include="Vibify.Common.Domain.Features.Common.Extensions" />
     <Using Include="Vibify.Common.Domain.Features.Databases.Abstractions" />
@@ -38,9 +41,6 @@
     <Using Include="Vibify.Common.Domain.Features.Requests.Models" />
     <Using Include="Vibify.Common.Domain.Features.Validations.Extensions" />
     <Using Include="Vibify.Common.Infrastructure.Features.Databases.Abstractions" />
-    <Using Include="Microsoft.Extensions.Configuration" />
-    <Using Include="MongoDB.Driver" />
-    <Using Include="System.Linq.Expressions" />
   </ItemGroup>
 
 </Project>

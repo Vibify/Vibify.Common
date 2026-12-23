@@ -1,10 +1,10 @@
+using Microsoft.AspNetCore.Http;
+
 using Vibify.Common.Domain.Features.DateTimes.Abstractions;
 using Vibify.Common.Domain.Features.Guids.Abstractions;
 using Vibify.Common.Domain.Features.Images.Abstractions;
 using Vibify.Common.Events.Features.Events.Abstractions;
 using Vibify.Common.Tests.Features.Assertions;
-
-using Microsoft.AspNetCore.Http;
 
 namespace Vibify.Common.Domain.Tests.Features.Assertions;
 

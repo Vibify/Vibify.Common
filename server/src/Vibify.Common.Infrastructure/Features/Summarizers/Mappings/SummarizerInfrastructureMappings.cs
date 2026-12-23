@@ -1,6 +1,6 @@
-using Vibify.Common.Domain.Features.ValueObjects.Models;
-
 using Microsoft.Extensions.AI;
+
+using Vibify.Common.Domain.Features.ValueObjects.Models;
 
 namespace Vibify.Common.Infrastructure.Features.Summarizers.Mappings;
 

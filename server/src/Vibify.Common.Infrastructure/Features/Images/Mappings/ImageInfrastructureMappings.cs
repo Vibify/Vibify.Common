@@ -1,8 +1,8 @@
 using CloudinaryDotNet.Actions;
 
-using Vibify.Common.Domain.Features.ValueObjects.Models;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Common.Domain.Features.ValueObjects.Models;
 
 namespace Vibify.Common.Infrastructure.Features.Images.Mappings;
 
