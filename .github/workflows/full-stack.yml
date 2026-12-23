@@ -45,4 +45,4 @@ jobs:
         run: |
           docker compose ps --all
           docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'
-          docker compose logs --tail 60 identity-svc posts-svc mongo-init redis-init kafka-connect-init
+          docker compose logs --tail 60
