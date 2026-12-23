@@ -38,7 +38,8 @@ options="replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWri
 for service in identity posts chats follows; do
   write "mongo_connection_string_$service" "mongodb://$mongo/vibify_$service?$options"
 done
-write redis_connection_string "redis:6379,redis-2:6379,redis-3:6379,redis-4:6379,redis-5:6379,redis-6:6379,password=$(cat secrets/redis_password),abortConnect=False"
+# allowAdmin lets the health check of the services ask the cluster for its state.
+write redis_connection_string "redis:6379,redis-2:6379,redis-3:6379,redis-4:6379,redis-5:6379,redis-6:6379,password=$(cat secrets/redis_password),abortConnect=False,allowAdmin=True"
 
 for example in secrets/*.example; do
   name="$(basename "$example" .example)"
