@@ -1,3 +1,5 @@
+<a href="https://github.com/Vibify"><img src="https://raw.githubusercontent.com/Vibify/.github/master/assets/logo.svg" alt="Vibify" width="88" align="right"></a>
+
 # Vibify.Common
 
 [![CI](https://github.com/Vibify/Vibify.Common/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Common/actions/workflows/ci.yml)
