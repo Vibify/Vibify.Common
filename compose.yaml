@@ -3,10 +3,10 @@ name: vibify
 
 include:
   - path:
-      - compose/mongo.yaml
-      - compose/redis.yaml
-      - compose/kafka.yaml
-      - compose/observability.yaml
-      - compose/services.yaml
-      - compose/gateway.yaml
+      - compose/compose.mongo.yaml
+      - compose/compose.redis.yaml
+      - compose/compose.kafka.yaml
+      - compose/compose.observability.yaml
+      - compose/compose.services.yaml
+      - compose/compose.gateway.yaml
     project_directory: .
