@@ -2,13 +2,6 @@ name: Bug report
 description: Report something that isn't working
 labels: [bug]
 body:
-  - type: dropdown
-    id: service
-    attributes:
-      label: Service
-      options: [Identity, Posts, Chats, Follows, Gateway / infrastructure, Not sure]
-    validations:
-      required: true
   - type: textarea
     id: description
     attributes:

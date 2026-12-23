@@ -3,35 +3,20 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     target-branch: development
-    directories:
-      - /
-      - /.github/actions/*
+    directory: /
     schedule:
       interval: weekly
     groups:
       github-actions:
         patterns: ['*']
 
-  - package-ecosystem: nuget
-    target-branch: development
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      nuget:
-        patterns: ['*']
-    ignore:
-      - dependency-name: 'MassTransit*'
-        versions: ['>= 9.0.0']
-      - dependency-name: 'MediatR'
-        versions: ['>= 13.0.0']
-
-  - package-ecosystem: docker
+  - package-ecosystem: docker-compose
     target-branch: development
     directories:
-      - /src/Services/*/Vibify.*.Presentation
+      - /
+      - /compose
     schedule:
       interval: weekly
     groups:
-      docker:
+      docker-compose:
         patterns: ['*']

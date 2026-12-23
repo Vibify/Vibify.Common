@@ -1,0 +1,74 @@
+x-mongo: &mongo
+  image: mongo:8.0.40
+  restart: unless-stopped
+  entrypoint: ["bash", "/config/start.sh"]
+  command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--keyFile", "/etc/mongo-keyfile"]
+  secrets: [mongo_keyfile]
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+    interval: 10s
+    timeout: 15s
+    retries: 10
+    start_period: 20s
+  deploy:
+    resources:
+      limits:
+        memory: 1g
+  networks: [backend]
+
+services:
+  mongo:
+    <<: *mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME_FILE: /run/secrets/mongo_username
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/mongo_password
+    secrets: [mongo_keyfile, mongo_username, mongo_password]
+    volumes:
+      - ./config/mongo:/config:ro
+      - mongo-data:/data/db
+
+  mongo-2:
+    <<: *mongo
+    volumes:
+      - ./config/mongo:/config:ro
+      - mongo-2-data:/data/db
+
+  mongo-3:
+    <<: *mongo
+    volumes:
+      - ./config/mongo:/config:ro
+      - mongo-3-data:/data/db
+
+  mongo-init:
+    image: mongo:8.0.40
+    restart: "no"
+    entrypoint: ["bash", "/config/init-replica-set.sh"]
+    environment:
+      MONGO_MEMBERS: mongo:27017,mongo-2:27017,mongo-3:27017
+    secrets: [mongo_username, mongo_password]
+    volumes:
+      - ./config/mongo:/config:ro
+    depends_on:
+      mongo:
+        condition: service_healthy
+      mongo-2:
+        condition: service_healthy
+      mongo-3:
+        condition: service_healthy
+    networks: [backend]
+
+volumes:
+  mongo-data:
+  mongo-2-data:
+  mongo-3-data:
+
+networks:
+  backend:
+
+secrets:
+  mongo_keyfile:
+    file: ./secrets/mongo_keyfile
+  mongo_username:
+    file: ./secrets/mongo_username
+  mongo_password:
+    file: ./secrets/mongo_password

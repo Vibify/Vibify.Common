@@ -1,0 +1,12 @@
+# Full Vibify system. Run ./scripts/create-secrets.sh once before the first start.
+name: vibify
+
+include:
+  - path:
+      - compose/mongo.yaml
+      - compose/redis.yaml
+      - compose/kafka.yaml
+      - compose/observability.yaml
+      - compose/services.yaml
+      - compose/gateway.yaml
+    project_directory: .
