@@ -1,5 +1,5 @@
 x-mongo: &mongo
-  image: mongo:8.0.40
+  image: mongo:9.0.9
   restart: unless-stopped
   entrypoint: ["bash", "/config/start.sh"]
   command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--keyFile", "/etc/mongo-keyfile"]
@@ -40,7 +40,7 @@ services:
       - mongo-3-data:/data/db
 
   mongo-init:
-    image: mongo:8.0.40
+    image: mongo:9.0.9
     restart: "no"
     entrypoint: ["bash", "/config/init-replica-set.sh"]
     environment:

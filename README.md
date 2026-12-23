@@ -54,7 +54,7 @@ To check that everything works together, run `./scripts/smoke-test.sh`. It resta
 
 ### Kafka topics
 
-The `kafka-init` container creates the topics that several services consume, before any service starts. Add a topic to `KAFKA_TOPICS` in [compose/kafka.yaml](compose/kafka.yaml) and [compose.dev.yaml](compose.dev.yaml) when a second service starts to consume it. Other topics are created on first use with the broker defaults. An existing topic is never changed, so adding partitions means running `kafka-topics.sh --alter --partitions <n>`, which moves existing keys to new partitions.
+The `kafka-init` container creates the topics that several services consume, before any service starts. Add a topic to `KAFKA_TOPICS` in [compose/compose.kafka.yaml](compose/compose.kafka.yaml) and [compose.dev.yaml](compose.dev.yaml) when a second service starts to consume it. Other topics are created on first use with the broker defaults. An existing topic is never changed, so adding partitions means running `kafka-topics.sh --alter --partitions <n>`, which moves existing keys to new partitions.
 
 ## Releasing
 
