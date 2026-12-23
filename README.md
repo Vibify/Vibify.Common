@@ -42,6 +42,8 @@ Docker Compose stacks that run the Vibify platform. Part of [Vibify](https://git
 
 Databases are not reachable from the host in this stack. Use the light stack when you need that.
 
+To check that everything works together, run `./scripts/smoke-test.sh`. It restarts the stack and leaves a test user behind.
+
 ## How it fits together
 
 - The `*-init` containers run once per start and then exit with code 0. They create the replica set, the Redis cluster and the outbox connector, and are safe to repeat.

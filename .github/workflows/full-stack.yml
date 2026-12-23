@@ -1,0 +1,48 @@
+name: Full Stack
+
+on:
+  push:
+    branches: [master]
+    paths: ['compose.yaml', 'compose/**', 'config/**', 'scripts/**', '.env.example', '.github/workflows/full-stack.yml']
+  pull_request:
+    paths: ['compose.yaml', 'compose/**', 'config/**', 'scripts/**', '.env.example', '.github/workflows/full-stack.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-stack-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke-test:
+    name: Start & Smoke Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # One replica each, so that the stack fits on the runner.
+      IDENTITY_REPLICAS: 1
+      POSTS_REPLICAS: 1
+      CHATS_REPLICAS: 1
+      FOLLOWS_REPLICAS: 1
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Create secrets
+        run: ./scripts/create-secrets.sh
+
+      - name: Start the stack
+        run: docker compose up --detach --quiet-pull
+
+      - name: Run the smoke test
+        run: ./scripts/smoke-test.sh
+
+      - name: Show state and logs
+        if: always()
+        run: |
+          docker compose ps --all
+          docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'
+          docker compose logs --tail 60 identity-svc posts-svc mongo-init redis-init kafka-connect-init
