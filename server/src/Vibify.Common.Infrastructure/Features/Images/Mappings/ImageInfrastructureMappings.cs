@@ -11,7 +11,7 @@ public class ImageInfrastructureMappings : IRegister
 	public void Register(TypeAdapterConfig config)
 	{
 		config.NewConfig<IFormFile, ImageUploadParams>()
-			.ConstructUsing(src => new()
+			.MapWith(src => new()
 			{
 				File = new(src.FileName, src.OpenReadStream())
 			});
