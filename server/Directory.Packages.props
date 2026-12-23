@@ -17,8 +17,8 @@
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
     <PackageVersion Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="11.0.1" />
     <PackageVersion Include="SendGrid" Version="9.29.3" />
-    <PackageVersion Include="Mapster" Version="10.0.15" />
-    <PackageVersion Include="Mapster.DependencyInjection" Version="10.0.15" />
+    <PackageVersion Include="Mapster" Version="10.0.16" />
+    <PackageVersion Include="Mapster.DependencyInjection" Version="10.0.16" />
     <PackageVersion Include="MassTransit" Version="8.5.13" />
     <PackageVersion Include="MassTransit.Kafka" Version="8.5.13" />
     <PackageVersion Include="MediatR" Version="12.5.0" />
@@ -28,7 +28,7 @@
     <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.AI" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.1" />
-    <PackageVersion Include="Anthropic" Version="13.24.0" />
+    <PackageVersion Include="Anthropic" Version="13.25.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="MongoDB.Bson" Version="3.14.2" />
     <PackageVersion Include="MongoDB.Driver" Version="3.14.2" />
