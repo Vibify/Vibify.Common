@@ -25,6 +25,14 @@ write kafka_password "$(random 24)"
 write access_token_security_key "$(random 48)"
 write admin_password "$(random 12)Aa1!"
 
+# The Redis nodes use this certificate to recognise each other. It is its own authority.
+if [[ ! -s secrets/redis_certificate ]]; then
+  # MSYS_NO_PATHCONV stops Git Bash from rewriting /CN=... into a Windows path.
+  MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=vibify-redis" \
+    -keyout secrets/redis_certificate_key -out secrets/redis_certificate 2> /dev/null
+  echo "created secrets/redis_certificate and secrets/redis_certificate_key"
+fi
+
 mongo="$(cat secrets/mongo_username):$(cat secrets/mongo_password)@mongo:27017,mongo-2:27017,mongo-3:27017"
 options="replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 for service in identity posts chats follows; do

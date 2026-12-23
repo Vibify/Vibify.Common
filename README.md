@@ -49,6 +49,7 @@ To check that everything works together, run `./scripts/smoke-test.sh`. It resta
 - The `*-init` containers run once per start and then exit with code 0. They create the replica set, the Redis cluster and the outbox connector, and are safe to repeat.
 - Services read secrets from `/run/secrets`. A file named `Section__Key` sets the configuration value `Section:Key`.
 - The gateway shares only the `edge` network with the services. Data stores are on `backend`.
+- Redis nodes authenticate each other with a certificate that `create-secrets.sh` generates. It is valid for ten years.
 - Changing a password after the first start does not change it inside MongoDB. Do both, or start with new volumes.
 
 ### Kafka topics

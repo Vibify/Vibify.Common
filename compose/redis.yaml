@@ -2,7 +2,7 @@ x-redis: &redis
   image: redis:8.12.2-alpine
   restart: unless-stopped
   entrypoint: ["sh", "/config/start.sh"]
-  secrets: [redis_password]
+  secrets: [redis_password, redis_certificate, redis_certificate_key]
   healthcheck:
     test: ["CMD-SHELL", "REDISCLI_AUTH=$$(cat /run/secrets/redis_password) redis-cli ping | grep -q PONG"]
     interval: 10s
@@ -96,3 +96,7 @@ networks:
 secrets:
   redis_password:
     file: ./secrets/redis_password
+  redis_certificate:
+    file: ./secrets/redis_certificate
+  redis_certificate_key:
+    file: ./secrets/redis_certificate_key
