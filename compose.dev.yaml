@@ -90,6 +90,21 @@ services:
       retries: 10
       start_period: 30s
 
+  kafka-init:
+    image: apache/kafka:4.4.0
+    restart: "no"
+    command: ["bash", "/config/create-topics.sh"]
+    environment:
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_TOPICS: user-added-event-request user-updated-event-request user-deleted-event-request
+      KAFKA_USERNAME: vibify
+      KAFKA_PASSWORD: vibify
+    volumes:
+      - ./config/kafka:/config:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+
   kafka-connect:
     image: quay.io/debezium/connect:3.8.0.Final
     restart: unless-stopped
@@ -118,8 +133,8 @@ services:
       retries: 20
       start_period: 30s
     depends_on:
-      kafka:
-        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
       mongo-init:
         condition: service_completed_successfully
 

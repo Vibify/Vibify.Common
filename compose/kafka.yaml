@@ -61,12 +61,8 @@ x-kafka-connect: &kafka-connect
     retries: 20
     start_period: 30s
   depends_on:
-    kafka:
-      condition: service_healthy
-    kafka-2:
-      condition: service_healthy
-    kafka-3:
-      condition: service_healthy
+    kafka-init:
+      condition: service_completed_successfully
     mongo-init:
       condition: service_completed_successfully
   deploy:
@@ -105,6 +101,25 @@ services:
     volumes:
       - ./config/kafka:/config:ro
       - kafka-3-data:/var/lib/kafka/data
+
+  kafka-init:
+    image: apache/kafka:4.4.0
+    restart: "no"
+    command: ["bash", "/config/create-topics.sh"]
+    environment:
+      KAFKA_BROKERS: kafka:9092 kafka-2:9092 kafka-3:9092
+      KAFKA_TOPICS: user-added-event-request user-updated-event-request user-deleted-event-request
+    secrets: [kafka_username, kafka_password]
+    volumes:
+      - ./config/kafka:/config:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-2:
+        condition: service_healthy
+      kafka-3:
+        condition: service_healthy
+    networks: [backend]
 
   kafka-connect:
     <<: *kafka-connect
