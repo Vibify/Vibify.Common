@@ -1,4 +1,3 @@
-# Full Vibify system. Run ./scripts/create-secrets.sh once before the first start.
 name: vibify
 
 include:

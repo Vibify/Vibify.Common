@@ -1,5 +1,4 @@
 #!/bin/bash
-# Creates the files in secrets/ and .env. Existing files are never overwritten.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -25,9 +24,7 @@ write kafka_password "$(random 24)"
 write access_token_security_key "$(random 48)"
 write admin_password "$(random 12)Aa1!"
 
-# The Redis nodes use this certificate to recognise each other. It is its own authority.
 if [[ ! -s secrets/redis_certificate ]]; then
-  # MSYS_NO_PATHCONV stops Git Bash from rewriting /CN=... into a Windows path.
   MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=vibify-redis" \
     -keyout secrets/redis_certificate_key -out secrets/redis_certificate 2> /dev/null
   echo "created secrets/redis_certificate and secrets/redis_certificate_key"
@@ -38,7 +35,6 @@ options="replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWri
 for service in identity posts chats follows; do
   write "mongo_connection_string_$service" "mongodb://$mongo/vibify_$service?$options"
 done
-# allowAdmin lets the health check of the services ask the cluster for its state.
 write redis_connection_string "redis:6379,redis-2:6379,redis-3:6379,redis-4:6379,redis-5:6379,redis-6:6379,password=$(cat secrets/redis_password),abortConnect=False,allowAdmin=True"
 
 for example in secrets/*.example; do

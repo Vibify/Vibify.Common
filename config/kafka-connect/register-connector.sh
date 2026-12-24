@@ -1,5 +1,4 @@
 #!/bin/bash
-# Creates or updates the outbox connector, then waits until it runs.
 set -euo pipefail
 
 url=http://kafka-connect:8083/connectors/outbox

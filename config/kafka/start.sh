@@ -11,7 +11,6 @@ if [[ "$KAFKA_LISTENERS" == *EXTERNAL* ]]; then
   export KAFKA_LISTENER_NAME_EXTERNAL_PLAIN_SASL_JAAS_CONFIG="$module required user_$username=\"$password\";"
 fi
 
-# Used by the health check.
 umask 077
 cat > /tmp/client.properties <<PROPERTIES
 security.protocol=SASL_PLAINTEXT

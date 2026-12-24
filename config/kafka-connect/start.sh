@@ -12,7 +12,6 @@ for prefix in CONNECT CONNECT_PRODUCER; do
   export "${prefix}_SASL_JAAS_CONFIG=$jaas"
 done
 
-# The connector configuration reads these through the env config provider.
 export CONNECT_CONFIG_PROVIDERS=env
 export CONNECT_CONFIG_PROVIDERS_ENV_CLASS=org.apache.kafka.common.config.provider.EnvVarConfigProvider
 export MONGO_USERNAME="${MONGO_USERNAME:-$(cat /run/secrets/mongo_username 2>/dev/null)}"

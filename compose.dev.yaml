@@ -1,5 +1,3 @@
-# Light single-node dependencies, included by each service repository's compose.yaml.
-# The credentials are fixed on purpose: every port is bound to localhost and no real data lives here.
 services:
   mongo:
     image: mongo:9.0.9
