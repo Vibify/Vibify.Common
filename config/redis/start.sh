@@ -1,6 +1,4 @@
 #!/bin/sh
-# The nodes authenticate each other with a shared certificate (tls-cluster).
-# Clients use the password on port 6379.
 set -eu
 
 password="$(cat /run/secrets/redis_password)"

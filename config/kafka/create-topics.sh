@@ -1,6 +1,4 @@
 #!/bin/bash
-# Creates the topics that several services share. Services that start together would otherwise
-# race to create them, and a consumer that loses the race never recovers.
 set -euo pipefail
 
 username="${KAFKA_USERNAME:-$(cat /run/secrets/kafka_username 2>/dev/null)}"
@@ -21,7 +19,6 @@ for topic in $KAFKA_TOPICS; do
   topics "${KAFKA_BROKERS%% *}" --create --if-not-exists --topic "$topic"
 done
 
-# Every broker has to know every topic, because a service can connect to any of them.
 for broker in $KAFKA_BROKERS; do
   for topic in $KAFKA_TOPICS; do
     for attempt in $(seq 30); do

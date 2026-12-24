@@ -41,7 +41,6 @@ for (const host of members) {
     continue;
   }
 
-  // Only the primary accepts a new member, and only one can be added at a time.
   waitFor(`${primary} to become primary`, () => admin.hello().isWritablePrimary);
 
   const config = replicaSetConfig();

@@ -1,5 +1,4 @@
 #!/bin/sh
-# Creates the cluster only when every node is empty. Existing data is never flushed.
 set -eu
 
 REDISCLI_AUTH="$(cat /run/secrets/redis_password)"
@@ -29,7 +28,6 @@ if [ "$configured" = "0" ]; then
   # shellcheck disable=SC2086
   redis-cli --cluster create $addresses --cluster-replicas 1 --cluster-yes
 else
-  # Containers can get new addresses when they are recreated, so introduce the nodes to each other again.
   echo "Reconnecting the existing cluster"
   for node in $REDIS_NODES; do
     for peer in $REDIS_NODES; do

@@ -21,7 +21,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      # One replica each, so that the stack fits on the runner.
       IDENTITY_REPLICAS: 1
       POSTS_REPLICAS: 1
       CHATS_REPLICAS: 1

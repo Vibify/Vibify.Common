@@ -1,5 +1,4 @@
 #!/bin/bash
-# Creates the replica set on first start, and adds missing members on later starts.
 set -euo pipefail
 
 MONGO_USERNAME="${MONGO_USERNAME:-$(cat /run/secrets/mongo_username 2>/dev/null)}"

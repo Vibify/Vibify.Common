@@ -1,6 +1,5 @@
 * text=auto
 
-# Mounted into Linux containers, so they need LF even on Windows.
 *.sh text eol=lf
 *.js text eol=lf
 *.json text eol=lf

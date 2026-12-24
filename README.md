@@ -42,6 +42,8 @@ Docker Compose stacks that run the Vibify platform. Part of [Vibify](https://git
 
 Databases are not reachable from the host in this stack. Use the light stack when you need that.
 
+Never change `KAFKA_CLUSTER_ID` in `.env` after the first start, because the Kafka volumes belong to that cluster.
+
 To check that everything works together, run `./scripts/smoke-test.sh`. It restarts the stack and leaves a test user behind.
 
 ## How it fits together
