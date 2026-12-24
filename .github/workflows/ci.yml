@@ -99,3 +99,26 @@ jobs:
           if [[ " $RESULTS " == *" failure "* || " $RESULTS " == *" cancelled "* ]]; then
             exit 1
           fi
+
+  publish:
+    name: Publish Packages
+    needs: ci-success
+    if: ${{ !cancelled() && needs.ci-success.result == 'success' && github.event_name == 'push' && github.ref_type == 'tag' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: ./.github/actions/setup-dotnet
+
+      - name: Pack
+        run: dotnet pack ./Vibify.Common.sln --configuration Release --output ./packages -p:Version="${GITHUB_REF_NAME#server-v}"
+
+      - name: Publish
+        run: dotnet nuget push './packages/*.nupkg' --source vibify --api-key "$VIBIFY_PACKAGES_TOKEN" --skip-duplicate
