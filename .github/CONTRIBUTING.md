@@ -9,7 +9,7 @@
 
 CI must pass (the **All Checks Passed** check) before a pull request is merged.
 
-To release, open a pull request from `development` to `master`. Once it is merged, push a tag from `master`: `server-v<version>` for the packages, or `infrastructure-v<version>` for the Compose stacks.
+To release, open a pull request from `development` to `master`. Once it is merged, push a tag from `master`: `server-v<version>` for the packages, `infrastructure-v<version>` for the Compose stacks, or `ci-v<version>` for the shared CI workflows.
 
 ## Local Checks
 

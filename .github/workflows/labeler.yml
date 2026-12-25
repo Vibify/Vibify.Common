@@ -3,6 +3,7 @@ name: Label Pull Request
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  workflow_call:
 
 permissions:
   contents: read
