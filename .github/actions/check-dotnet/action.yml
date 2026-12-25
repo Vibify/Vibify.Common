@@ -1,0 +1,44 @@
+name: Check .NET code
+description: Checks the formatting and looks for vulnerable packages.
+
+inputs:
+  name:
+    description: The service name as it appears in the project names, for example Posts.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Check out repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Set up .NET
+      uses: Vibify/Vibify.Common/.github/actions/setup-dotnet@ci-v1.0.0
+      with:
+        save-cache: 'true'
+
+    - name: Restore dependencies
+      env:
+        SERVICE: ${{ inputs.name }}
+      shell: bash
+      working-directory: server
+      run: dotnet restore "./Vibify.$SERVICE.sln"
+
+    - name: Check formatting
+      env:
+        SERVICE: ${{ inputs.name }}
+      shell: bash
+      working-directory: server
+      run: dotnet format "./Vibify.$SERVICE.sln" --verify-no-changes --no-restore
+
+    - name: Check for vulnerable packages
+      env:
+        SERVICE: ${{ inputs.name }}
+      shell: bash
+      working-directory: server
+      run: |
+        OUTPUT=$(dotnet list "./Vibify.$SERVICE.sln" package --vulnerable --include-transitive 2>&1 || true)
+        echo "$OUTPUT"
+        if echo "$OUTPUT" | grep -q "has the following vulnerable packages"; then
+          exit 1
+        fi
