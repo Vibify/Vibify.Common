@@ -25,3 +25,14 @@ updates:
         versions: ['>= 9.0.0']
       - dependency-name: 'MediatR'
         versions: ['>= 13.0.0']
+
+  - package-ecosystem: docker-compose
+    target-branch: development
+    directories:
+      - /infrastructure
+      - /infrastructure/compose
+    schedule:
+      interval: weekly
+    groups:
+      docker-compose:
+        patterns: ['*']

@@ -4,7 +4,16 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![.NET 11](https://img.shields.io/badge/.NET-11-512BD4)
 
-Shared building blocks and test helpers, published as NuGet packages. Part of [Vibify](https://github.com/Vibify), a microservices-based social media platform.
+Shared building blocks and test helpers, published as NuGet packages, and the Docker Compose stacks that run the platform. Part of [Vibify](https://github.com/Vibify), a microservices-based social media platform.
+
+## Structure
+
+```text
+server/           the shared .NET libraries
+infrastructure/   Docker Compose stacks, configuration and secrets for running Vibify
+```
+
+To run the whole platform, follow [infrastructure/README.md](infrastructure/README.md).
 
 ## Packages
 
@@ -27,7 +36,12 @@ dotnet format Vibify.Common.sln
 
 ## Releasing
 
-Push a `server-v<version>` tag, for example `server-v1.1.0`. CI then publishes all ten packages with that version.
+The two parts are released separately:
+
+| Tag | Releases |
+|---|---|
+| `server-v<version>` | All ten NuGet packages with that version |
+| `infrastructure-v<version>` | A fixed version of the Compose stacks, which the service repositories include |
 
 Services pick up a release by raising `VibifyCommonVersion` in their `server/Directory.Packages.props`. To try a change before releasing it, pack it into a local folder and restore the service from there:
 
@@ -44,7 +58,6 @@ dotnet pack Vibify.Common.sln -c Release -p:Version=0.0.1-local -o <folder>
 | [Vibify.Chats](https://github.com/Vibify/Vibify.Chats) | Chats and real-time messaging (SignalR) |
 | [Vibify.Follows](https://github.com/Vibify/Vibify.Follows) | Follower relationships and real-time follow notifications (SignalR) |
 | [Vibify.Gateway](https://github.com/Vibify/Vibify.Gateway) | The nginx gateway in front of all Vibify services |
-| [Vibify.Infrastructure](https://github.com/Vibify/Vibify.Infrastructure) | Docker Compose stacks that run the Vibify platform |
 
 ## License
 

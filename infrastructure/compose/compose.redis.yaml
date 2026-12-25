@@ -1,0 +1,102 @@
+x-redis: &redis
+  image: redis:8.12.2-alpine
+  restart: unless-stopped
+  entrypoint: ["sh", "/config/start.sh"]
+  secrets: [redis_password, redis_certificate, redis_certificate_key]
+  healthcheck:
+    test: ["CMD-SHELL", "REDISCLI_AUTH=$$(cat /run/secrets/redis_password) redis-cli ping | grep -q PONG"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 10s
+  deploy:
+    resources:
+      limits:
+        memory: 256m
+  networks: [backend]
+
+services:
+  redis:
+    <<: *redis
+    hostname: redis
+    volumes:
+      - ./config/redis:/config:ro
+      - redis-data:/data
+
+  redis-2:
+    <<: *redis
+    hostname: redis-2
+    volumes:
+      - ./config/redis:/config:ro
+      - redis-2-data:/data
+
+  redis-3:
+    <<: *redis
+    hostname: redis-3
+    volumes:
+      - ./config/redis:/config:ro
+      - redis-3-data:/data
+
+  redis-4:
+    <<: *redis
+    hostname: redis-4
+    volumes:
+      - ./config/redis:/config:ro
+      - redis-4-data:/data
+
+  redis-5:
+    <<: *redis
+    hostname: redis-5
+    volumes:
+      - ./config/redis:/config:ro
+      - redis-5-data:/data
+
+  redis-6:
+    <<: *redis
+    hostname: redis-6
+    volumes:
+      - ./config/redis:/config:ro
+      - redis-6-data:/data
+
+  redis-init:
+    image: redis:8.12.2-alpine
+    restart: "no"
+    entrypoint: ["sh", "/config/init-cluster.sh"]
+    environment:
+      REDIS_NODES: redis redis-2 redis-3 redis-4 redis-5 redis-6
+    secrets: [redis_password]
+    volumes:
+      - ./config/redis:/config:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      redis-2:
+        condition: service_healthy
+      redis-3:
+        condition: service_healthy
+      redis-4:
+        condition: service_healthy
+      redis-5:
+        condition: service_healthy
+      redis-6:
+        condition: service_healthy
+    networks: [backend]
+
+volumes:
+  redis-data:
+  redis-2-data:
+  redis-3-data:
+  redis-4-data:
+  redis-5-data:
+  redis-6-data:
+
+networks:
+  backend:
+
+secrets:
+  redis_password:
+    file: ./secrets/redis_password
+  redis_certificate:
+    file: ./secrets/redis_certificate
+  redis_certificate_key:
+    file: ./secrets/redis_certificate_key
