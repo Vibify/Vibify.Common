@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [master, development]
-    tags: ['server-v*']
+    tags: ['server-v*', 'infrastructure-v*']
   pull_request:
   workflow_dispatch:
   schedule:
@@ -82,9 +82,55 @@ jobs:
           name: packages
           path: server/packages
 
+  infrastructure-validate:
+    name: Validate Compose Files & Scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: infrastructure
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check shell scripts
+        run: shellcheck config/*/*.sh scripts/*.sh
+
+      - name: Validate the full stack
+        run: |
+          ./scripts/create-secrets.sh
+          docker compose config --quiet
+
+      - name: Validate the light stack
+        run: docker compose --file compose.dev.yaml config --quiet
+
+  infrastructure-start:
+    name: Start Light Stack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: infrastructure
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Start and wait for the outbox connector
+        run: |
+          docker compose --file compose.dev.yaml up --detach
+          docker compose --file compose.dev.yaml wait kafka-connect-init || true
+          docker compose --file compose.dev.yaml ps --all
+          docker compose --file compose.dev.yaml logs kafka-connect-init | grep "Outbox connector is running"
+
+      - name: Show logs
+        if: failure()
+        run: docker compose --file compose.dev.yaml logs --tail 100
+
   ci-success:
     name: All Checks Passed
-    needs: [checks, build-pack]
+    needs: [checks, build-pack, infrastructure-validate, infrastructure-start]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -103,7 +149,7 @@ jobs:
   publish:
     name: Publish Packages
     needs: ci-success
-    if: ${{ !cancelled() && needs.ci-success.result == 'success' && github.event_name == 'push' && github.ref_type == 'tag' }}
+    if: ${{ !cancelled() && needs.ci-success.result == 'success' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/server-v') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

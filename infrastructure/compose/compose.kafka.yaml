@@ -1,0 +1,158 @@
+x-kafka-environment: &kafka-environment
+  CLUSTER_ID: ${KAFKA_CLUSTER_ID:?Copy .env.example to .env}
+  KAFKA_PROCESS_ROLES: broker,controller
+  KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093
+  KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:SASL_PLAINTEXT,CONTROLLER:PLAINTEXT
+  KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093,2@kafka-2:9093,3@kafka-3:9093
+  KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+  KAFKA_SASL_ENABLED_MECHANISMS: PLAIN
+  KAFKA_SASL_MECHANISM_INTER_BROKER_PROTOCOL: PLAIN
+  KAFKA_LOG_DIRS: /var/lib/kafka/data
+  KAFKA_NUM_PARTITIONS: 6
+  KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+  KAFKA_MIN_INSYNC_REPLICAS: 2
+  KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+  KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  KAFKA_LOG_RETENTION_HOURS: 168
+  KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
+
+x-kafka: &kafka
+  image: apache/kafka:4.4.0
+  restart: unless-stopped
+  command: ["bash", "/config/start.sh"]
+  secrets: [kafka_username, kafka_password]
+  healthcheck:
+    test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 --command-config /tmp/client.properties > /dev/null 2>&1"]
+    interval: 10s
+    timeout: 15s
+    retries: 10
+    start_period: 30s
+  deploy:
+    resources:
+      limits:
+        memory: 1g
+  networks: [backend]
+
+x-kafka-connect: &kafka-connect
+  image: quay.io/debezium/connect:3.8.0.Final
+  restart: unless-stopped
+  entrypoint: ["bash", "/config/start.sh"]
+  environment:
+    BOOTSTRAP_SERVERS: kafka:9092,kafka-2:9092,kafka-3:9092
+    GROUP_ID: kafka-connect
+    HEAP_OPTS: -Xms256M -Xmx512M
+    CONFIG_STORAGE_TOPIC: kafka-connect-configs
+    OFFSET_STORAGE_TOPIC: kafka-connect-offsets
+    STATUS_STORAGE_TOPIC: kafka-connect-statuses
+    CONFIG_STORAGE_REPLICATION_FACTOR: 3
+    OFFSET_STORAGE_REPLICATION_FACTOR: 3
+    STATUS_STORAGE_REPLICATION_FACTOR: 3
+    MONGO_HOSTS: mongo:27017,mongo-2:27017,mongo-3:27017
+  secrets: [kafka_username, kafka_password, mongo_username, mongo_password]
+  volumes:
+    - ./config/kafka-connect:/config:ro
+  healthcheck:
+    test: ["CMD-SHELL", "curl -sf -o /dev/null http://localhost:8083/connectors"]
+    interval: 10s
+    timeout: 10s
+    retries: 20
+    start_period: 30s
+  depends_on:
+    kafka-init:
+      condition: service_completed_successfully
+    mongo-init:
+      condition: service_completed_successfully
+  deploy:
+    resources:
+      limits:
+        memory: 1g
+  networks: [backend]
+
+services:
+  kafka:
+    <<: *kafka
+    environment:
+      <<: *kafka-environment
+      KAFKA_NODE_ID: 1
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092
+    volumes:
+      - ./config/kafka:/config:ro
+      - kafka-data:/var/lib/kafka/data
+
+  kafka-2:
+    <<: *kafka
+    environment:
+      <<: *kafka-environment
+      KAFKA_NODE_ID: 2
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-2:9092
+    volumes:
+      - ./config/kafka:/config:ro
+      - kafka-2-data:/var/lib/kafka/data
+
+  kafka-3:
+    <<: *kafka
+    environment:
+      <<: *kafka-environment
+      KAFKA_NODE_ID: 3
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-3:9092
+    volumes:
+      - ./config/kafka:/config:ro
+      - kafka-3-data:/var/lib/kafka/data
+
+  kafka-init:
+    image: apache/kafka:4.4.0
+    restart: "no"
+    command: ["bash", "/config/create-topics.sh"]
+    environment:
+      KAFKA_BROKERS: kafka:9092 kafka-2:9092 kafka-3:9092
+      KAFKA_TOPICS: user-added-event-request user-updated-event-request user-deleted-event-request
+    secrets: [kafka_username, kafka_password]
+    volumes:
+      - ./config/kafka:/config:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-2:
+        condition: service_healthy
+      kafka-3:
+        condition: service_healthy
+    networks: [backend]
+
+  kafka-connect:
+    <<: *kafka-connect
+    hostname: kafka-connect
+
+  kafka-connect-2:
+    <<: *kafka-connect
+    hostname: kafka-connect-2
+
+  kafka-connect-init:
+    image: quay.io/debezium/connect:3.8.0.Final
+    restart: "no"
+    entrypoint: ["bash", "/config/register-connector.sh"]
+    volumes:
+      - ./config/kafka-connect:/config:ro
+    depends_on:
+      kafka-connect:
+        condition: service_healthy
+      kafka-connect-2:
+        condition: service_healthy
+    networks: [backend]
+
+volumes:
+  kafka-data:
+  kafka-2-data:
+  kafka-3-data:
+
+networks:
+  backend:
+
+secrets:
+  kafka_username:
+    file: ./secrets/kafka_username
+  kafka_password:
+    file: ./secrets/kafka_password
