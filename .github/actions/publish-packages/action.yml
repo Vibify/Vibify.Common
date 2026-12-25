@@ -1,0 +1,28 @@
+name: Publish packages
+description: Publishes the events package of the service with the version from the tag.
+
+inputs:
+  name:
+    description: The service name as it appears in the project names, for example Posts.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Check out repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Set up .NET
+      uses: Vibify/Vibify.Common/.github/actions/setup-dotnet@ci-v1.0.0
+
+    - name: Pack
+      env:
+        SERVICE: ${{ inputs.name }}
+      shell: bash
+      working-directory: server
+      run: dotnet pack "src/Vibify.$SERVICE.Events" --configuration Release --output ./packages -p:Version="${GITHUB_REF_NAME#server-v}"
+
+    - name: Publish
+      shell: bash
+      working-directory: server
+      run: dotnet nuget push './packages/*.nupkg' --source vibify --api-key "$VIBIFY_PACKAGES_TOKEN" --skip-duplicate
