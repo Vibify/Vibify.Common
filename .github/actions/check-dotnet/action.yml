@@ -3,7 +3,7 @@ description: Checks the formatting and looks for vulnerable packages.
 
 inputs:
   name:
-    description: The service name as it appears in the project names, for example Posts.
+    description: The service name as it appears in the project names, Vibify.<name>.Domain.
     required: true
 
 runs:

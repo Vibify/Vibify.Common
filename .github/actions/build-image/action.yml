@@ -3,7 +3,7 @@ description: Builds the image of the service and pushes it from master and from 
 
 inputs:
   name:
-    description: The service name as it appears in the project names, for example Posts.
+    description: The service name as it appears in the project names, Vibify.<name>.Domain.
     required: true
   token:
     description: The token for GitHub Packages. It defaults to the token of the workflow run.

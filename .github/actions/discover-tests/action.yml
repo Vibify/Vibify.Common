@@ -3,7 +3,7 @@ description: Lists the test projects as a job matrix.
 
 inputs:
   name:
-    description: The service name as it appears in the project names, for example Posts.
+    description: The service name as it appears in the project names, Vibify.<name>.Domain.
     required: true
 
 outputs:

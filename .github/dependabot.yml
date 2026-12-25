@@ -28,9 +28,7 @@ updates:
 
   - package-ecosystem: docker-compose
     target-branch: development
-    directories:
-      - /infrastructure
-      - /infrastructure/compose
+    directory: /docker
     schedule:
       interval: weekly
     groups:
