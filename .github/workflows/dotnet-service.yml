@@ -1,0 +1,308 @@
+name: .NET Service
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: The service name as it appears in the project names, for example Posts.
+        type: string
+        required: true
+      port:
+        description: The port on which compose.yaml publishes the service.
+        type: number
+        required: true
+      wait-for-users:
+        description: Whether to check that users from Identity reach the service.
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  VIBIFY_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  SERVICE: ${{ inputs.name }}
+
+defaults:
+  run:
+    working-directory: server
+
+jobs:
+  checks:
+    name: Code Style & Security Audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: Vibify/Vibify.Common/.github/actions/setup-dotnet@ci-v1.0.0
+        with:
+          save-cache: 'true'
+
+      - name: Restore dependencies
+        run: dotnet restore "./Vibify.$SERVICE.sln"
+
+      - name: Check formatting
+        run: dotnet format "./Vibify.$SERVICE.sln" --verify-no-changes --no-restore
+
+      - name: Check for vulnerable packages
+        run: |
+          OUTPUT=$(dotnet list "./Vibify.$SERVICE.sln" package --vulnerable --include-transitive 2>&1 || true)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "has the following vulnerable packages"; then
+            exit 1
+          fi
+
+  discover-tests:
+    name: Discover Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tests: ${{ steps.tests.outputs.tests }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Select test projects
+        id: tests
+        run: |
+          TESTS=$(
+            git ls-files 'tests/*.Tests.Unit.csproj' 'tests/*.Tests.Integration.csproj' 'tests/*.Tests.Functional.csproj' | while read -r PROJECT; do
+              NAME=$(basename "$PROJECT" .csproj)
+              LAYER=$(echo "$NAME" | sed -E "s/^Vibify\.$SERVICE\.([A-Za-z]+)\.Tests\..*$/\1/")
+              SUITE=${NAME##*.}
+              jq -nc --arg layer "$LAYER" --arg suite "$SUITE" --arg project "$PROJECT" '{layer: $layer, suite: $suite, project: $project}'
+            done | jq -sc '.'
+          )
+          echo "Tests: $TESTS"
+          echo "tests=$TESTS" >> "$GITHUB_OUTPUT"
+
+  build-test:
+    name: Build & Test (${{ matrix.layer }} ${{ matrix.suite }})
+    needs: discover-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.discover-tests.outputs.tests) }}
+    env:
+      PROJECT: ${{ matrix.project }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: Vibify/Vibify.Common/.github/actions/setup-dotnet@ci-v1.0.0
+
+      - name: Restore dependencies
+        run: dotnet restore "$PROJECT"
+
+      - name: Build
+        run: dotnet build "$PROJECT" --configuration Release --no-restore
+
+      - name: Use Docker Hub mirror
+        if: matrix.suite != 'Unit'
+        run: |
+          DAEMON_CONFIG=/etc/docker/daemon.json
+          if [ -s "$DAEMON_CONFIG" ]; then CONFIG=$(cat "$DAEMON_CONFIG"); else CONFIG='{}'; fi
+          echo "$CONFIG" | jq '."registry-mirrors" = ["https://mirror.gcr.io"]' | sudo tee "$DAEMON_CONFIG" > /dev/null
+          sudo systemctl restart docker
+          docker info --format 'Registry mirrors: {{.RegistryConfig.Mirrors}}'
+
+      - name: Run tests
+        env:
+          TESTCONTAINERS_RYUK_DISABLED: true
+        run: >
+          dotnet retest
+          --retries 3
+          --gh-comment false
+          --
+          "$PROJECT"
+          --configuration Release
+          --no-restore
+          --no-build
+          --logger "trx"
+          --collect "XPlat Code Coverage"
+          --results-directory ./test-results
+          --blame-hang-timeout 3m
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-${{ matrix.layer }}-${{ matrix.suite }}
+          path: server/test-results
+          if-no-files-found: ignore
+
+  coverage:
+    name: Code Coverage
+    needs: build-test
+    if: ${{ !cancelled() && (needs.build-test.result == 'success' || needs.build-test.result == 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: Vibify/Vibify.Common/.github/actions/setup-dotnet@ci-v1.0.0
+
+      - name: Download test results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: test-results-*
+          path: server/test-results
+
+      - name: Find coverage files
+        id: find
+        run: |
+          if find ./test-results -name coverage.cobertura.xml -print -quit 2>/dev/null | grep -q .; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No coverage files were produced, skipping the coverage report."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate coverage report
+        if: steps.find.outputs.found == 'true'
+        run: >
+          dotnet reportgenerator
+          -reports:"./test-results/**/coverage.cobertura.xml"
+          -targetdir:./coverage-report
+          -reporttypes:"HtmlInline;MarkdownSummaryGithub"
+          -assemblyfilters:"-*.Tests*;-Vibify.Common.*"
+          -verbosity:Warning
+
+      - name: Publish coverage summary
+        if: steps.find.outputs.found == 'true'
+        run: cat ./coverage-report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        if: steps.find.outputs.found == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: server/coverage-report
+
+  compose-start:
+    name: Docker Compose Start
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Start the service
+        run: docker compose --env-file .env.example up --detach --build --quiet-pull
+
+      - name: Wait until the service is healthy
+        env:
+          PORT: ${{ inputs.port }}
+        run: curl --silent --show-error --fail --retry 60 --retry-delay 2 --retry-all-errors --output /dev/null "http://localhost:$PORT/healthz"
+
+      - name: Wait until users arrive from Identity
+        if: inputs.wait-for-users
+        run: |
+          for _ in $(seq 60); do
+            USERS=$(docker compose exec -T mongo mongosh --quiet -u vibify -p vibify --authenticationDatabase admin --eval "db.getSiblingDB('vibify_${SERVICE,,}').users.countDocuments()" || true)
+            if [[ "$USERS" =~ ^[1-9] ]]; then echo "Users: $USERS"; exit 0; fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Show state and logs
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --tail 60
+
+  docker:
+    name: Docker Image
+    needs: [checks, build-test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      PUSH: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref_type == 'tag') }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Log in to GitHub Container Registry
+        if: env.PUSH == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Select image name
+        id: image
+        run: echo "name=ghcr.io/vibify/${SERVICE,,}-svc" >> "$GITHUB_OUTPUT"
+
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ steps.image.outputs.name }}
+          flavor: latest=false
+          tags: |
+            type=sha,prefix=
+            type=match,pattern=server-v(\d+\.\d+\.\d+.*),group=1
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: server
+          file: server/src/Vibify.${{ inputs.name }}.Presentation/Dockerfile
+          push: ${{ env.PUSH == 'true' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          secrets: |
+            vibify_packages_token=${{ secrets.GITHUB_TOKEN }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  publish:
+    name: Publish Packages
+    needs: [checks, discover-tests, build-test, coverage, compose-start, docker]
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/server-v') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: Vibify/Vibify.Common/.github/actions/setup-dotnet@ci-v1.0.0
+
+      - name: Pack
+        run: dotnet pack "src/Vibify.$SERVICE.Events" --configuration Release --output ./packages -p:Version="${GITHUB_REF_NAME#server-v}"
+
+      - name: Publish
+        run: dotnet nuget push './packages/*.nupkg' --source vibify --api-key "$VIBIFY_PACKAGES_TOKEN" --skip-duplicate
