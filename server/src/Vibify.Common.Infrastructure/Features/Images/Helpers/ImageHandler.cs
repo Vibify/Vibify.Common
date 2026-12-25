@@ -3,7 +3,6 @@ using CloudinaryDotNet.Actions;
 
 using Microsoft.AspNetCore.Http;
 
-using Vibify.Common.Domain.Features.Exceptions.Exceptions;
 using Vibify.Common.Domain.Features.Images.Abstractions;
 using Vibify.Common.Domain.Features.Mappers.Abstractions;
 
@@ -28,11 +27,6 @@ internal class ImageHandler : IImageHandler
 	{
 		var serviceRequest = _mapper.Map<ImageUploadParams>(formFile);
 		var serviceResponse = await _cloudinary.UploadAsync(serviceRequest, cancellationToken);
-
-		if (serviceResponse.Error != null)
-		{
-			throw new BadRequestException(serviceResponse.Error.Message);
-		}
 
 		var response = _mapper.Map<Url>(serviceResponse);
 
