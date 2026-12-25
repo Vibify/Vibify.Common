@@ -9,7 +9,7 @@
 
 CI must pass (the **All Checks Passed** check) before a pull request is merged.
 
-To release, open a pull request from `development` to `master`. Once it is merged, push a `server-v<version>` tag from `master`.
+To release, open a pull request from `development` to `master`. Once it is merged, push a tag from `master`: `server-v<version>` for the packages, or `infrastructure-v<version>` for the Compose stacks.
 
 ## Local Checks
 
@@ -21,6 +21,15 @@ dotnet format Vibify.Common.sln --verify-no-changes
 ```
 
 The build treats warnings as errors and enforces code style, so a clean build is required.
+
+For changes in `infrastructure/`:
+
+```bash
+cd infrastructure
+./scripts/create-secrets.sh
+docker compose config --quiet
+docker compose --file compose.dev.yaml config --quiet
+```
 
 ## Conventions
 

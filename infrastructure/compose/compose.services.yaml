@@ -1,0 +1,183 @@
+x-environment: &environment
+  ASPNETCORE_ENVIRONMENT: Docker
+  ASPNETCORE_URLS: http://+:80
+  KafkaConfiguration__ConnectionString: kafka:9092,kafka-2:9092,kafka-3:9092
+
+x-anthropic: &anthropic
+  AnthropicConfiguration__Model: ${ANTHROPIC_MODEL:?Copy .env.example to .env}
+
+x-service: &service
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD-SHELL", "wget --spider --tries=1 --no-verbose http://127.0.0.1:80/healthz || exit 1"]
+    interval: 15s
+    timeout: 15s
+    retries: 5
+    start_period: 30s
+  depends_on:
+    observability:
+      condition: service_healthy
+    mongo-init:
+      condition: service_completed_successfully
+    redis-init:
+      condition: service_completed_successfully
+    kafka-connect-init:
+      condition: service_completed_successfully
+  networks: [edge, backend]
+
+services:
+  identity-svc:
+    <<: *service
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}identity-svc:${IDENTITY_VERSION:-1.0.1}
+    environment:
+      <<: [*environment]
+      MongoConfiguration__Name: vibify_identity
+    secrets:
+      - source: mongo_connection_string_identity
+        target: MongoConfiguration__ConnectionString
+      - source: redis_connection_string
+        target: RedisConfiguration__ConnectionString
+      - source: kafka_username
+        target: KafkaConfiguration__Username
+      - source: kafka_password
+        target: KafkaConfiguration__Password
+      - source: access_token_security_key
+        target: AccessTokenConfiguration__SecurityKey
+      - source: cloudinary_cloud_name
+        target: CloudinaryConfiguration__CloudName
+      - source: cloudinary_api_key
+        target: CloudinaryConfiguration__ApiKey
+      - source: cloudinary_api_secret
+        target: CloudinaryConfiguration__ApiSecret
+      - source: admin_email
+        target: AdminConfiguration__Email
+      - source: admin_password
+        target: AdminConfiguration__Password
+      - source: send_grid_sender
+        target: SendGridConfiguration__Sender
+      - source: send_grid_api_key
+        target: SendGridConfiguration__ApiKey
+    deploy:
+      replicas: ${IDENTITY_REPLICAS:-2}
+      resources:
+        limits:
+          memory: 512m
+
+  posts-svc:
+    <<: *service
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}posts-svc:${POSTS_VERSION:-1.0.1}
+    environment:
+      <<: [*environment, *anthropic]
+      MongoConfiguration__Name: vibify_posts
+    secrets:
+      - source: mongo_connection_string_posts
+        target: MongoConfiguration__ConnectionString
+      - source: redis_connection_string
+        target: RedisConfiguration__ConnectionString
+      - source: kafka_username
+        target: KafkaConfiguration__Username
+      - source: kafka_password
+        target: KafkaConfiguration__Password
+      - source: access_token_security_key
+        target: AccessTokenConfiguration__SecurityKey
+      - source: cloudinary_cloud_name
+        target: CloudinaryConfiguration__CloudName
+      - source: cloudinary_api_key
+        target: CloudinaryConfiguration__ApiKey
+      - source: cloudinary_api_secret
+        target: CloudinaryConfiguration__ApiSecret
+      - source: anthropic_api_key
+        target: AnthropicConfiguration__ApiKey
+    deploy:
+      replicas: ${POSTS_REPLICAS:-2}
+      resources:
+        limits:
+          memory: 512m
+
+  chats-svc:
+    <<: *service
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}chats-svc:${CHATS_VERSION:-1.0.1}
+    environment:
+      <<: [*environment, *anthropic]
+      MongoConfiguration__Name: vibify_chats
+    secrets:
+      - source: mongo_connection_string_chats
+        target: MongoConfiguration__ConnectionString
+      - source: redis_connection_string
+        target: RedisConfiguration__ConnectionString
+      - source: kafka_username
+        target: KafkaConfiguration__Username
+      - source: kafka_password
+        target: KafkaConfiguration__Password
+      - source: access_token_security_key
+        target: AccessTokenConfiguration__SecurityKey
+      - source: cloudinary_cloud_name
+        target: CloudinaryConfiguration__CloudName
+      - source: cloudinary_api_key
+        target: CloudinaryConfiguration__ApiKey
+      - source: cloudinary_api_secret
+        target: CloudinaryConfiguration__ApiSecret
+      - source: anthropic_api_key
+        target: AnthropicConfiguration__ApiKey
+    deploy:
+      replicas: ${CHATS_REPLICAS:-2}
+      resources:
+        limits:
+          memory: 512m
+
+  follows-svc:
+    <<: *service
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}follows-svc:${FOLLOWS_VERSION:-1.0.1}
+    environment:
+      <<: [*environment]
+      MongoConfiguration__Name: vibify_follows
+    secrets:
+      - source: mongo_connection_string_follows
+        target: MongoConfiguration__ConnectionString
+      - source: redis_connection_string
+        target: RedisConfiguration__ConnectionString
+      - source: kafka_username
+        target: KafkaConfiguration__Username
+      - source: kafka_password
+        target: KafkaConfiguration__Password
+      - source: access_token_security_key
+        target: AccessTokenConfiguration__SecurityKey
+    deploy:
+      replicas: ${FOLLOWS_REPLICAS:-2}
+      resources:
+        limits:
+          memory: 512m
+
+networks:
+  edge:
+  backend:
+
+secrets:
+  mongo_connection_string_identity:
+    file: ./secrets/mongo_connection_string_identity
+  mongo_connection_string_posts:
+    file: ./secrets/mongo_connection_string_posts
+  mongo_connection_string_chats:
+    file: ./secrets/mongo_connection_string_chats
+  mongo_connection_string_follows:
+    file: ./secrets/mongo_connection_string_follows
+  redis_connection_string:
+    file: ./secrets/redis_connection_string
+  access_token_security_key:
+    file: ./secrets/access_token_security_key
+  admin_email:
+    file: ./secrets/admin_email
+  admin_password:
+    file: ./secrets/admin_password
+  send_grid_sender:
+    file: ./secrets/send_grid_sender
+  send_grid_api_key:
+    file: ./secrets/send_grid_api_key
+  cloudinary_cloud_name:
+    file: ./secrets/cloudinary_cloud_name
+  cloudinary_api_key:
+    file: ./secrets/cloudinary_api_key
+  cloudinary_api_secret:
+    file: ./secrets/cloudinary_api_secret
+  anthropic_api_key:
+    file: ./secrets/anthropic_api_key
