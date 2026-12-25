@@ -6,10 +6,6 @@
   - changed-files:
       - any-glob-to-any-file: ['client/**']
 
-'area: infrastructure':
-  - changed-files:
-      - any-glob-to-any-file: ['infrastructure/**']
-
 'area: tests':
   - changed-files:
       - any-glob-to-any-file: ['server/tests/**']
@@ -20,7 +16,7 @@
 
 'area: docker':
   - changed-files:
-      - any-glob-to-any-file: ['**/Dockerfile', '**/.dockerignore', 'infrastructure/**/compose*.yaml']
+      - any-glob-to-any-file: ['**/Dockerfile', '**/.dockerignore', 'docker/**']
 
 'documentation':
   - changed-files:
