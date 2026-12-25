@@ -1,0 +1,36 @@
+name: Discover tests
+description: Lists the test projects as a job matrix.
+
+inputs:
+  name:
+    description: The service name as it appears in the project names, for example Posts.
+    required: true
+
+outputs:
+  tests:
+    description: The test projects as a JSON array with layer, suite and project.
+    value: ${{ steps.tests.outputs.tests }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check out repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Select test projects
+      id: tests
+      env:
+        SERVICE: ${{ inputs.name }}
+      shell: bash
+      working-directory: server
+      run: |
+        TESTS=$(
+          git ls-files 'tests/*.Tests.Unit.csproj' 'tests/*.Tests.Integration.csproj' 'tests/*.Tests.Functional.csproj' | while read -r PROJECT; do
+            NAME=$(basename "$PROJECT" .csproj)
+            LAYER=$(echo "$NAME" | sed -E "s/^Vibify\.$SERVICE\.([A-Za-z]+)\.Tests\..*$/\1/")
+            SUITE=${NAME##*.}
+            jq -nc --arg layer "$LAYER" --arg suite "$SUITE" --arg project "$PROJECT" '{layer: $layer, suite: $suite, project: $project}'
+          done | jq -sc '.'
+        )
+        echo "Tests: $TESTS"
+        echo "tests=$TESTS" >> "$GITHUB_OUTPUT"

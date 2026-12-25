@@ -1,0 +1,75 @@
+name: Build and test .NET code
+description: Builds one test project, runs its tests and uploads the results.
+
+inputs:
+  layer:
+    description: The layer the project tests, for example Domain.
+    required: true
+  suite:
+    description: The kind of tests, for example Unit.
+    required: true
+  project:
+    description: The path of the test project, relative to server.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Check out repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Set up .NET
+      uses: Vibify/Vibify.Common/.github/actions/setup-dotnet@ci-v1.0.0
+
+    - name: Restore dependencies
+      env:
+        PROJECT: ${{ inputs.project }}
+      shell: bash
+      working-directory: server
+      run: dotnet restore "$PROJECT"
+
+    - name: Build
+      env:
+        PROJECT: ${{ inputs.project }}
+      shell: bash
+      working-directory: server
+      run: dotnet build "$PROJECT" --configuration Release --no-restore
+
+    - name: Use Docker Hub mirror
+      if: inputs.suite != 'Unit'
+      shell: bash
+      working-directory: server
+      run: |
+        DAEMON_CONFIG=/etc/docker/daemon.json
+        if [ -s "$DAEMON_CONFIG" ]; then CONFIG=$(cat "$DAEMON_CONFIG"); else CONFIG='{}'; fi
+        echo "$CONFIG" | jq '."registry-mirrors" = ["https://mirror.gcr.io"]' | sudo tee "$DAEMON_CONFIG" > /dev/null
+        sudo systemctl restart docker
+        docker info --format 'Registry mirrors: {{.RegistryConfig.Mirrors}}'
+
+    - name: Run tests
+      env:
+        PROJECT: ${{ inputs.project }}
+        TESTCONTAINERS_RYUK_DISABLED: true
+      shell: bash
+      working-directory: server
+      run: >
+        dotnet retest
+        --retries 3
+        --gh-comment false
+        --
+        "$PROJECT"
+        --configuration Release
+        --no-restore
+        --no-build
+        --logger "trx"
+        --collect "XPlat Code Coverage"
+        --results-directory ./test-results
+        --blame-hang-timeout 3m
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: test-results-${{ inputs.layer }}-${{ inputs.suite }}
+        path: server/test-results
+        if-no-files-found: ignore
