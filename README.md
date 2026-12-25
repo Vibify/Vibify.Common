@@ -34,14 +34,29 @@ dotnet build Vibify.Common.sln
 dotnet format Vibify.Common.sln
 ```
 
+## Shared CI
+
+The other repositories call these from their own workflows:
+
+| File in `.github/` | Used by | What it does |
+|---|---|---|
+| [workflows/dotnet-service.yml](.github/workflows/dotnet-service.yml) | Identity, Posts, Chats, Follows | Checks, tests, coverage, Docker image and package publishing |
+| [workflows/labeler.yml](.github/workflows/labeler.yml) | All repositories | Labels pull requests by changed paths |
+| [actions/setup-dotnet](.github/actions/setup-dotnet/action.yml) | `dotnet-service.yml` and the CI of this repository | Installs .NET, the package cache and the local tools |
+
+`dotnet-service.yml` loads `setup-dotnet` from a `ci-v*` tag too. When the action changes, release it first, then raise the tag in the workflow and release again.
+
+The contributing guide, security policy and issue forms are shared from [Vibify/.github](https://github.com/Vibify/.github).
+
 ## Releasing
 
-The two parts are released separately:
+Each part is released separately:
 
 | Tag | Releases |
 |---|---|
 | `server-v<version>` | All ten NuGet packages with that version |
 | `infrastructure-v<version>` | A fixed version of the Compose stacks, which the service repositories include |
+| `ci-v<version>` | A fixed version of the shared CI workflows, which the other repositories call |
 
 Services pick up a release by raising `VibifyCommonVersion` in their `server/Directory.Packages.props`. To try a change before releasing it, pack it into a local folder and restore the service from there:
 
