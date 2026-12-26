@@ -1,6 +1,0 @@
-<Project>
-  <ItemGroup Label="Events" Condition="'$(ProjectLayer)' == 'Events'">
-    <Using Include="Vibify.Common.Events.Features.Events.Abstractions" />
-    <Using Include="Vibify.Identity.Events.Features.Users" />
-  </ItemGroup>
-</Project>
